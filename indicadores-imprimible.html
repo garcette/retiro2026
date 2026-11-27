@@ -1,0 +1,1178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indicadores PNDU 2027 por Carrera · Versión Imprimible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+:root {
+  --primary: #1E3A5F;
+  --antro: #9A4A2A;
+  --fyl: #2D5C88;
+  --line: #CBD5E1;
+  --line-light: #E2E8F0;
+  --bg-soft: #F8FAFC;
+  --text: #1E293B;
+  --muted: #475569;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: #E2E8F0;
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+/* Control bar on screen */
+.toolbar {
+  position: sticky; top: 0; z-index: 100;
+  background: #1E293B; color: #fff;
+  padding: 10px 16px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.toolbar h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.btn-group { display: flex; gap: 8px; align-items: center; }
+.btn {
+  font: inherit; font-size: 12px; font-weight: 600;
+  padding: 6px 14px; border-radius: 6px; cursor: pointer; border: none;
+  background: #3B82F6; color: #fff; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn:hover { background: #2563EB; }
+.btn.secondary { background: #475569; }
+.btn.secondary:hover { background: #334155; }
+.btn.antro-btn { background: #9A4A2A; }
+.btn.antro-btn:hover { background: #7C371E; }
+.btn.fyl-btn { background: #2D5C88; }
+.btn.fyl-btn:hover { background: #1E3F5F; }
+
+/* A4 page containers */
+.sheet-wrap {
+  max-width: 210mm;
+  margin: 16px auto;
+  display: block;
+}
+.a4-sheet {
+  background: #fff;
+  width: 210mm;
+  margin: 0 auto 20px;
+  padding: 10mm 12mm;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  display: block;
+}
+
+/* Top bar of sheet */
+.sheet-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+.brand-col {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.print-logo {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+.sheet-top h1 {
+  font-size: 15px;
+  margin: 0;
+  line-height: 1.15;
+  font-weight: 700;
+}
+.sheet-top .subtitle {
+  margin: 2px 0 0;
+  font-size: 9px;
+  color: var(--muted);
+}
+.dl-box {
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 8.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.dl-title { font-weight: 700; color: #334155; }
+.dl-box a { color: var(--primary); text-decoration: none; font-weight: 600; }
+.dl-box a:hover { text-decoration: underline; }
+
+/* Table styling */
+.table-container { width: 100%; }
+.ind-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.5px;
+  line-height: 1.35;
+  table-layout: fixed;
+}
+.ind-table th {
+  background: #1E3A5F;
+  color: #fff;
+  font-weight: 700;
+  text-align: left;
+  padding: 5px 6px;
+  font-size: 8.8px;
+  letter-spacing: .02em;
+  border: 1px solid #1E3A5F;
+}
+.ind-table td {
+  padding: 4.5px 6px;
+  border: 1px solid var(--line-light);
+  vertical-align: top;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+.area-divider td {
+  background: #EDF2F7;
+  color: #1A365D;
+  font-size: 8.8px;
+  font-weight: 700;
+  padding: 5px 6px;
+  border-top: 1.5px solid #CBD5E1;
+  border-bottom: 1.5px solid #CBD5E1;
+}
+.col-code { vertical-align: top; }
+.badge {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 8px;
+  border: 1px solid;
+  border-radius: 3px;
+  padding: 1.5px 4px;
+  background: #fff;
+  white-space: nowrap;
+}
+.meta-tag { display: block; font-size: 7.8px; color: #64748B; margin-top: 3px; font-weight: 600; }
+.act-title { color: #0F172A; font-size: 8.5px; font-weight: 600; line-height: 1.25; }
+
+/* Tasks and Evidences as neat vertical blocks - avoids any superimposition */
+.t-item {
+  display: block;
+  margin-bottom: 3.5px;
+  color: #334155;
+  line-height: 1.3;
+}
+.t-item:last-child { margin-bottom: 0; }
+.t-item b { color: #1E3A5F; font-size: 8px; }
+
+.ev-item {
+  display: block;
+  margin-bottom: 3.5px;
+  color: #475569;
+  line-height: 1.3;
+}
+.ev-item:last-child { margin-bottom: 0; }
+.ev-item b { color: #047857; font-size: 8px; }
+
+/* Footer */
+.sheet-foot {
+  border-top: 1px solid var(--line);
+  padding-top: 5px;
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 7.8px;
+  color: #64748B;
+}
+
+/* PRINT RULES: Completely fixes overlapping/superimposition */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm 10mm;
+  }
+  body {
+    background: #fff !important;
+    color: #1E293B !important;
+    font-size: 8.5px !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .toolbar { display: none !important; }
+  .sheet-wrap {
+    margin: 0 !important;
+    max-width: none !important;
+    display: block !important;
+  }
+  .a4-sheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+    min-height: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    display: block !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .a4-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .ind-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    page-break-inside: auto;
+  }
+  .ind-table thead {
+    display: table-header-group;
+  }
+  .ind-table tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .ind-table td, .ind-table th {
+    padding: 3.5px 5px !important;
+  }
+  .sheet-top {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  .area-divider {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  .sheet-foot {
+    page-break-before: avoid;
+    break-before: avoid;
+  }
+}
+
+/* Visibility toggles for single career printing */
+body.show-ant #sheet-fyl { display: none !important; }
+body.show-fyl #sheet-ant { display: none !important; }
+</style>
+</head>
+<body class="show-all">
+
+<div class="toolbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <h2>Indicadores PNDU 2027 · Hoja Imprimible</h2>
+    <span style="font-size:12px;opacity:0.85">Área, Actividad, Tareas y Evidencias</span>
+  </div>
+  <div class="btn-group">
+    <button class="btn secondary" onclick="setView('all')">Ver ambas</button>
+    <button class="btn antro-btn" onclick="setView('ant')">Solo Antropología</button>
+    <button class="btn fyl-btn" onclick="setView('fyl')">Solo Filosofía y Letras</button>
+    <button class="btn" onclick="window.print()">🖨️ Imprimir (A4)</button>
+    <a class="btn secondary" href="03-Indicadores PNDU 2027.html">← Volver a Diapositivas</a>
+  </div>
+</div>
+
+<div class="sheet-wrap">
+  
+  <section class="a4-sheet" id="sheet-ant">
+    <header class="sheet-top">
+      <div class="brand-col">
+        <img src="UCB Horizontal Azul.png" alt="UCB" class="print-logo">
+        <div>
+          <h1 style="color:#9A4A2A">Indicadores PNDU 2027 · Carrera de Antropología</h1>
+          <p class="subtitle">Departamento de Ciencias Sociales y Humanas · Cierre de gestión y preparación 2027 · Hoja de ruta para el docente</p>
+        </div>
+      </div>
+      <div class="dl-box">
+        <span class="dl-title">Documentos oficiales:</span>
+        <a href="https://www.ucb.edu.bo/wp-content/uploads/2024/01/Plan-Nacional-de-Desarrollo-Universitario-2024-2033-de-la-U.C.B.pdf" target="_blank" rel="noopener">📄 PNDU 2024–2033 (PDF)</a>
+        <a href="https://www.ucb.edu.bo/wp-content/uploads/2023/05/Modelo-Institucional-UCB-Digital.pdf" target="_blank" rel="noopener">📘 Modelo Institucional (PDF)</a>
+      </div>
+    </header>
+
+    <div class="table-container">
+      <table class="ind-table">
+        <thead>
+          <tr>
+            <th style="width:13%">Área / Código</th>
+            <th style="width:28%">Actividad (Producto 2027)</th>
+            <th style="width:33%">Tareas específicas</th>
+            <th style="width:26%">Evidencias requeridas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="area-divider">
+            <td colspan="4"><b>Área: Interacción Social y Extensión Universitaria (ISEU)</b> · 6 indicadores</td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">ISEU-1.1.1.1</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Programa de inserción laboral y empleabilidad en Antropología aplicada (feria de empleo Pulso U.C.B. y preparación laboral)</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Organizar el taller práctico de empleabilidad, elaboración de portafolio etnográfico/consultoría y simulación de entrevistas para estudiantes de último año y titulados de Antropología.</div><div class="t-item"><b>2.</b> Coordinar la participación activa de la carrera de Antropología y sus empleadores aliados (museos, ONG, fundaciones y entidades públicas) en la feria institucional de empleo Pulso U.C.B. y plataforma UCB Talent Connect.</div><div class="t-item"><b>3.</b> Sistematizar el registro de participantes y oportunidades laborales generadas en articulación con la unidad de vinculación y desarrollo profesional de la Sede.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Programa del taller, material de preparación laboral o lista de asistencia firmada por estudiantes de 8.º/9.º semestre y titulados de Antropología.</div><div class="ev-item"><b>2.</b> Reporte oficial e informe fotográfico de participación de Antropología en la feria de empleo Pulso U.C.B. 2027.</div><div class="ev-item"><b>3.</b> Acta/certificación de ejecución de actividad de empleabilidad validada por Dirección de Carrera y coordinación de empleabilidad/Alumni.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">ISEU-1.1.4.2</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Actividad conjunta de investigación aplicada y extensión cultural ejecutada mediante convenio interinstitucional vigente</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Elaborar el plan de trabajo conjunto con la institución cultural/museo o entidad pública con convenio activo (ej. MUSEF / gobiernos municipales / fundaciones).</div><div class="t-item"><b>2.</b> Ejecutar la actividad académica/cultural conjunta (muestra etnográfica, ciclo de coloquios o catalogación patrimonial) con participación docente-estudiantil.</div><div class="t-item"><b>3.</b> Elaborar el informe técnico de cierre validado por ambas instituciones para el reporte SIPLAN de convenios activos.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Convenio interinstitucional vigente y cronograma/plan de trabajo aprobado entre Dirección de Carrera y contraparte.</div><div class="ev-item"><b>2.</b> Listas de participantes, afiche/programa oficial y registro fotográfico de la actividad ejecutada.</div><div class="ev-item"><b>3.</b> Informe final y acta de conformidad interinstitucional firmada por la entidad contraparte y la dirección de Antropología.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">ISEU-1.2.1.6</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Proyecto ejecutado de intercambio cultural, trabajo de campo comunitario y concientización socioambiental con organizaciones sociales e Iglesia.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Formular el proyecto anual de trabajo de campo comunitario intercultural y concientización socioambiental en alianza con una comunidad/OTB u obra de la Iglesia.</div><div class="t-item"><b>2.</b> Ejecutar las jornadas de trabajo de campo, diálogo de saberes, diagnóstico participativo y devolución comunitaria con docentes y estudiantes (semestres 1 y 2/2027).</div><div class="t-item"><b>3.</b> Elaborar y entregar a la comunidad/organización aliada el producto etnográfico y socioambiental resultante, cerrando la ejecución presupuestaria de Bs. 3.000.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Documento del proyecto comunitario aprobado y carta de solicitud/conformidad de la organización social, comunidad u obra de la Iglesia.</div><div class="ev-item"><b>2.</b> Cuadernos de campo, planillas de participantes, fotografías geolocalizadas y comprobantes de ejecución presupuestaria (Bs. 3.000).</div><div class="ev-item"><b>3.</b> Acta de entrega/devolución comunitaria de resultados firmada por la Dirección de Carrera.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">ISEU-1.3.1.1</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Participación de titulados (Alumni) de Antropología en programas de formación continua y posgrado UCB.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Promocionar entre los graduados de Filosofía y Letras las becas y descuentos Alumni para la maestría en Pensamiento Crítico, diplomado y seminario en Humanidades Digitales.</div><div class="t-item"><b>2.</b> Verificar y registrar la inscripción efectiva de al menos 1 titulado (Alumni) de la carrera en programas de posgrado o Educación Continua UCB.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Campaña informativa dirigida a graduados de Filosofía y Letras sobre beneficios en posgrado y formación continua.</div><div class="ev-item"><b>2.</b> Reporte oficial de matrícula del sistema de posgrado / Educación Continua que acredita al menos 1 Alumni inscrito.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">ISEU-1.3.1.2</span>
+              <span class="meta-tag"> (Meta: 5)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Encuentro y networking facultativo de graduados de Ciencias Sociales y Humanas (capítulo Antropología).</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Co-organizar con el Decanato y las 5 carreras de grado con titulados el encuentro anual de networking de graduados de la FCSH.</div><div class="t-item"><b>2.</b> Convocar y asegurar la participación activa de al menos 5 graduados (Alumni) de Antropología en las mesas sectoriales de empleabilidad, consultoría social y gestión cultural.</div><div class="t-item"><b>3.</b> Sistematizar los acuerdos de vinculación, mentoría a estudiantes y bolsa de empleo surgidos del encuentro.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Programa oficial del networking facultativo de graduados FCSH 2027 e invitaciones cursadas a los titulados de Antropología.</div><div class="ev-item"><b>2.</b> Planilla de registro y asistencia firmada por al menos 5 Alumni de Antropología (con verificación en el sistema de graduados).</div><div class="ev-item"><b>3.</b> Informe ejecutivo facultativo, memoria fotográfica y respaldo de ejecución de la cuota presupuestaria (Bs. 4.000).</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">ISEU-1.4.1.1</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Feria anual y foro de Ciencias Sociales y Humanas ante problemáticas y crisis locales/globales.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Definir junto al consejo de facultad el eje temático 2027 sobre crisis socioambientales, migratorias o interculturales y preparar las mesas/stands de Antropología.</div><div class="t-item"><b>2.</b> Presentar investigaciones aplicadas, pósteres etnográficos y propuestas de incidencia pública elaboradas por docentes y estudiantes de Antropología en la feria anual FCSH.</div><div class="t-item"><b>3.</b> Publicar la memoria y conclusiones de la participación de Antropología como insumo de incidencia social.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Convocatoria y programa general de la feria anual de Ciencias Sociales y Humanas 2027.</div><div class="ev-item"><b>2.</b> Registro de proyectos/mesas presentadas por Antropología, listas de participantes y fotografías del evento.</div><div class="ev-item"><b>3.</b> Informe consolidado de la feria FCSH y descargos presupuestarios de la cuota parte de Bs. 500.</div>
+            </td>
+          </tr>
+          <tr class="area-divider">
+            <td colspan="4"><b>Área: Formación y Docencia (FD)</b> · 17 indicadores</td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">FD-2.5.2.1</span>
+              <span class="meta-tag"> (Meta: 6%)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Campaña de posicionamiento del rediseño curricular 2026-2030, salidas intermedias y captación vocacional en grado</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Producir material promocional físico y audiovisual sobre el rediseño curricular de Antropología, sus certificaciones intermedias y campos laborales emergentes (enero - marzo y junio - julio 2027).</div><div class="t-item"><b>2.</b> Ejecutar talleres vivenciales (antropólogo por un día, visitas a colecciones etnográficas y charlas en colegios) en coordinación con marketing y admisiones.</div><div class="t-item"><b>3.</b> Realizar seguimiento personalizado a postulantes preinscritos hasta concretar un crecimiento >= 6,5% en la matrícula total de grado respecto a 2026.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Artes gráficas, reels audiovisuales, brochures del nuevo plan de estudios y comprobantes de ejecución presupuestaria (Bs. 5.000).</div><div class="ev-item"><b>2.</b> Cronograma e informe de visitas a unidades educativas, open house UCB y listas de bachilleres registrados.</div><div class="ev-item"><b>3.</b> Reporte oficial del sistema académico SIAAN comparando inscritos 2026 vs. 2027 que respalda el crecimiento de la carrera.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">FD-2.5.2.2</span>
+              <span class="meta-tag"> (Meta: 0%)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Oferta propia de posgrado de Antropología ejecutada: diplomado en gestión cultural y taller de redacción académica.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Gestionar la aprobación, promoción comercial y matriculación del diplomado en gestión cultural (presupuesto operativo Bs. 49.000) y del taller especializado de redacción académica (Bs. 10.500).</div><div class="t-item"><b>2.</b> Contratar al plantel docente especializado (Bs. 46.000), proveer materiales académicos (Bs. 5.500) y cubrir gastos operativos/difusión (Bs. 8.000) garantizando sostenibilidad financiera (ingresos proyectados Bs. 119.000).</div><div class="t-item"><b>3.</b> Evaluar el incremento de inscritos en posgrado (>= 4,0% respecto a la gestión anterior) en coordinación con la escuela de posgrado.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Resoluciones/aprobaciones de apertura, afiches oficiales y reportes de matriculación en el sistema de posgrado.</div><div class="ev-item"><b>2.</b> Contratos docentes, planillas de calificaciones y ejecución presupuestaria de egresos por Bs. 59.500,00.</div><div class="ev-item"><b>3.</b> Estado de resultados de posgrado Antropología y memoria de cálculo de crecimiento de matrícula (>= 4,0).</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">FD-2.5.2.3</span>
+              <span class="meta-tag"> (Meta: 8%)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Programa de cohesión académica, tutoría de acompañamiento y jornadas de etnografía y Antropología aplicada para retención estudiantil</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Implementar el sistema de alerta temprana y tutoría personalizada para estudiantes con riesgo académico o económico al inicio y mitad de cada semestre.</div><div class="t-item"><b>2.</b> Organizar el encuentro presencial 2027 — jornadas de etnografía y Antropología aplicada (presentación de avances de campo, mesas de diálogo inter-semestral y acogida de nuevos estudiantes).</div><div class="t-item"><b>3.</b> Monitorear la revinculación y permanencia semestral en SIAAN para asegurar que la deserción no supere el umbral del 8,0%.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Fichas de tutoría y seguimiento a la permanencia estudiantil firmadas por Dirección de Carrera y docentes tutores</div><div class="ev-item"><b>2.</b> Programa, listas de asistencia, certificados, memoria fotográfica y rendición de cuentas (Bs. 5.000) de las jornadas de etnografía y Antropología aplicada 2027.</div><div class="ev-item"><b>3.</b> : reporte oficial SIAAN de tasa de deserción semestral y anual de Antropología.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">FD-2.5.2.6</span>
+              <span class="meta-tag"> (Meta: 25%)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Seguimiento a cohortes de egreso y defensas de grado para incrementar la tasa de graduación bruta.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Identificar a los egresados pendientes de defensa de grado de cohortes anteriores y asignarles cronograma de acompañamiento metodológico.</div><div class="t-item"><b>2.</b> Programar oportunamente los tribunales y defensas de tesis/trabajo dirigido/graduación por excelencia para alcanzar >= 25,0% de graduación bruta.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Padrón de seguimiento a egresados y cronograma de defensas de grado 2027.</div><div class="ev-item"><b>2.</b> Actas de defensa de grado firmadas y memoria de cálculo SIAAN de graduación bruta sobre la cohorte de ingreso.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">FD-2.5.2.7</span>
+              <span class="meta-tag"> (Meta: 16%)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Consolidación de la implementación de los talleres de grado i y ii para graduación oportuna (neta).</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Articular los avances de investigación etnográfica desde 7.º semestre con Taller de Grado I y II para que el estudiante concluya su borrador final al cerrar el último semestre</div><div class="t-item"><b>2.</b> Realizar defensas previas (pre-defensas) al cierre de Taller de Grado II y agilizar la habilitación administrativa para firma de acta dentro del plazo oportuno de la cohorte.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Sílabos articulados de Taller de Grado I y II, designaciones de tutores y actas de revisión de perfil/borrador.</div><div class="ev-item"><b>2.</b> Actas de defensa oportuna firmadas y reporte estadístico SIAAN de graduación neta por cohorte (>= 16,0%).</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">FD-2.5.7.1</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Participación de docente propio de Antropología en movilidad académica o congreso internacional (presencial o virtual).</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Postular ponencias o clases invitadas de docentes de Antropología en congresos internacionales de Antropología (ALA, RAM, CLACSO o universidades en convenio).</div><div class="t-item"><b>2.</b> Registrar formalmente la movilidad docente internacional (presencial o virtual) ante la dirección de internacionalización de la Sede.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Carta de aceptación de ponencia o invitación oficial de la universidad/congreso extranjero.</div><div class="ev-item"><b>2.</b> Certificado de participación como expositor/docente en movilidad internacional e informe registrado en internacionalización UCB.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">FD-2.5.7.2</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Evento académico internacional de Ciencias Sociales y Humanas con profesores/expertos extranjeros visitantes</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Gestionar la invitación y agenda académica de al menos 1 antropólogo/investigador internacional de prestigio como conferencista magistral en el evento académico internacional de la FCSH.</div><div class="t-item"><b>2.</b> Desarrollar un seminario taller especializado y mesas de diálogo metodológico entre el profesor visitante, docentes y estudiantes de Antropología.</div><div class="t-item"><b>3.</b> Registrar la movilidad docente entrante ante la oficina de internacionalización y ejecutar la cuota presupuestaria de Bs. 15.000 (pasajes, viáticos u honorarios).</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Carta de invitación oficial, currículum abreviado del docente extranjero y programa del evento académico internacional FCSH 2027.</div><div class="ev-item"><b>2.</b> Listas de asistencia a la conferencia magistral y taller especializado, fotografías y grabación del evento.</div><div class="ev-item"><b>3.</b> Certificación de movilidad entrante en internacionalización UCB y descargos financieros de los Bs. 15.000.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">FD-2.5.7.3</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Asignatura de Antropología con implementación de metodología COIL (collaborative online international learning).</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Emparejar una asignatura de Antropología con un par académico de una universidad extranjera socia (red ODUCAL/CINDA) y diseñar el sílabo colaborativo COIL.</div><div class="t-item"><b>2.</b> Ejecutar al menos 4 semanas de trabajo colaborativo intercultural en línea entre estudiantes de ambas universidades y evaluar los productos conjuntos.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Acuerdo de planificación COIL y sílabo conjunto validado por desarrollo curricular e internacionalización.</div><div class="ev-item"><b>2.</b> Portafolio de trabajos interculturales de los estudiantes, capturas de sesiones sincrónicas y certificado COIL emitido al docente.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">FD-2.5.7.4</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Movilidad estudiantil internacional saliente de Antropología mediante convenios bilaterales y redes académicas.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Difundir las convocatorias semestrales de intercambio estudiantil (presencial y virtual) y asesorar a los postulantes de Antropología en la homologación previa de materias.</div><div class="t-item"><b>2.</b> Realizar el seguimiento académico durante el semestre de intercambio y convalidar las asignaturas cursadas a su retorno.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Carta de aceptación de la universidad extranjera de destino y compromiso de reconocimiento de materias (learning agreement).</div><div class="ev-item"><b>2.</b> Resolución/acta de convalidación de notas y registro oficial en la dirección de internacionalización UCB.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">FD-2.5.7.5</span>
+              <span class="meta-tag"> (Meta: 3)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Recepción, integración y acompañamiento académico de estudiantes extranjeros de intercambio en Antropología.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Promover la oferta de asignaturas de Antropología andina, amazónica y etnografía de campo en el catálogo internacional UCB para atraer estudiantes de intercambio.</div><div class="t-item"><b>2.</b> Asignar un tutor académico y un estudiante buddy a cada uno de los 3 estudiantes extranjeros recibidos para su inmersión académica y trabajo de campo.</div><div class="t-item"><b>3.</b> Emitir los certificados de calificaciones e informes de estancia junto a la oficina de internacionalización.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Cartas de admisión e inscripción en SIAAN de los 3 estudiantes extranjeros en asignaturas de Antropología.</div><div class="ev-item"><b>2.</b> Actas de tutoría de bienvenida e integración en prácticas de campo.</div><div class="ev-item"><b>3.</b> Reporte oficial de movilidad entrante de internacionalización UCB y certificados oficiales de notas.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">FD-2.5.7.7</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Desarrollo de clases espejo internacionales con universidades socias del exterior.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Coordinar entre un docente de Antropología UCB y un par extranjero la realización de al menos una sesión sincrónica conjunta (clase espejo) sobre etnografía comparada o patrimonio.</div><div class="t-item"><b>2.</b> Sistematizar la evaluación estudiantil y registrar la clase espejo en el formulario oficial de internacionalización.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Plan de clase conjunta, afiche informativo y enlace/grabación de la sesión sincrónica.</div><div class="ev-item"><b>2.</b> Lista de asistencia estudiantil y constancia oficial emitida por la dirección de internacionalización.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">FD-2.6.1.1</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Curso/seminario de Educación Continua ejecutado: seminario en Antropología visual y bio-etnografía.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Diseñar el programa académico, convocatoria y presupuesto autofinanciable/operativo del seminario de investigación avanzada en Antropología visual y bio-etnografía.</div><div class="t-item"><b>2.</b> Ejecutar las sesiones teórico-prácticas del seminario con especialistas invitados y equipamiento audiovisual de la carrera (presupuesto Bs. 2.500).</div><div class="t-item"><b>3.</b> Emitir la certificación de Educación Continua a los participantes aprobados.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Propuesta académica aprobada por formación continua, afiche promocional y resolución de apertura.</div><div class="ev-item"><b>2.</b> Planillas de inscripción y asistencia, material didáctico y comprobantes de ejecución presupuestaria (Bs. 2.500).</div><div class="ev-item"><b>3.</b> Informe académico-financiero de cierre y registro de certificados emitidos.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">FD-2.7.1.1</span>
+              <span class="meta-tag"> (Meta: 25%)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Docentes de Antropología capacitados en formación humanista integral y diálogo fe-cultura.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Planificar en coordinación con Pastoral Universitaria y Filosofía y Letras el retiro y jornada anual de formación humanista integral y diálogo fe-cultura.</div><div class="t-item"><b>2.</b> Ejecutar la jornada formativa garantizando la participación y certificación de al menos el 25,0% del plantel docente de Antropología (presupuesto Bs. 3.000).</div><div class="t-item"><b>3.</b> Incorporar transversalmente las reflexiones de identidad católica e interculturalidad en las guías didácticas de la carrera.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Programa de la jornada de formación humanista y diálogo fe-cultura avalado por Pastoral Universitaria.</div><div class="ev-item"><b>2.</b> Planilla de asistencia docente, certificados emitidos y descargos presupuestarios por Bs. 3.000.</div><div class="ev-item"><b>3.</b> Memoria de cálculo que acredita >= 25,0% de docentes capacitados sobre el promedio de docentes de la gestión.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">FD-2.7.1.2</span>
+              <span class="meta-tag"> (Meta: 35%)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Docentes de Antropología capacitados en el área didáctica, evaluación por competencias y formación pedagógica.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Convocar e inscribir semestralmente al plantel docente de Antropología en los talleres de docencia universitaria, evaluación por competencias e IA educativa impartidos por la ddc.</div><div class="t-item"><b>2.</b> Consolidar los certificados de aprobación pedagógica alcanzando al menos el 35,0% del plantel docente de la carrera.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Nómina de docentes de Antropología inscritos en los cursos de capacitación pedagógica de la ddc.</div><div class="ev-item"><b>2.</b> Copias de certificados emitidos por desarrollo curricular y memoria de cálculo (>= 35,0%).</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">FD-2.7.1.3</span>
+              <span class="meta-tag"> (Meta: 35%)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Docentes de Antropología capacitados en actualización disciplinar, etnografía digital y software cualitativo.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Capacitar a los docentes de Antropología en el uso avanzado de Atlas.ti (licencias facultativas), etnografía digital y metodologías de investigación del IICSH.</div><div class="t-item"><b>2.</b> Registrar y certificar la actualización disciplinar de al menos el 35,0% del plantel docente en la gestión 2027.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Listas de asistencia y certificados de los talleres de actualización disciplinar y manejo de software cualitativo.</div><div class="ev-item"><b>2.</b> Legajo docente actualizado y memoria de cálculo (>= 35,0% del plantel docente capacitado).</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">FD-2.7.2.1</span>
+              <span class="meta-tag"> (Meta: 20%)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Plantel docente de Antropología con grado académico de especialidad, maestría o doctorado concluido.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Priorizar en los procesos de selección y contratación docente a profesionales con grado de maestría o doctorado en Antropología y ciencias afines.</div><div class="t-item"><b>2.</b> Actualizar anualmente con recursos humanos el expediente digital de títulos de posgrado del plantel docente.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> File docente en rr.hh. Con copias legalizadas de títulos de especialidad, maestría y doctorado.</div><div class="ev-item"><b>2.</b> Matriz oficial de grados académicos validada por rr.hh. Que certifica >= 60,0% en Antropología.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">FD-2.8.1.2</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Proceso de autoevaluación de la carrera de Antropología concluido con informe final y plan de mejoras.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Conformar el comité de autoevaluación de Antropología y aplicar los instrumentos de valoración por dimensiones (docentes, estudiantes, titulados y empleadores).</div><div class="t-item"><b>2.</b> Redactar y validar en talleres participativos el informe final de autoevaluación y el plan de mejora continua de la carrera.</div><div class="t-item"><b>3.</b> Remitir oficialmente el informe final de autoevaluación a la unidad de aseguramiento de la calidad / dirección académica.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Actas del comité de autoevaluación y base de datos de encuestas aplicadas a los estamentos de la carrera.</div><div class="ev-item"><b>2.</b> Documento completo del informe final de autoevaluación y plan de mejoras 2027-2030 de Antropología.</div><div class="ev-item"><b>3.</b> Nota de recepción y conformidad emitida por la instancia nacional/Sede de aseguramiento de la calidad.</div>
+            </td>
+          </tr>
+          <tr class="area-divider">
+            <td colspan="4"><b>Área: Investigación, Desarrollo e Innovación (I+D+i)</b> · 4 indicadores</td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">IDI-3.10.1.1</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Sociedad científica estudiantil de Antropología (SCA) activa y participando en proyectos registrados en ANIDI</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Actualizar la directiva y el plan de trabajo 2027 de la sociedad científica de estudiantes de Antropología (SCA) y vincularla formalmente al proyecto ANIDI de la carrera.</div><div class="t-item"><b>2.</b> Ejecutar los seminarios y talleres prácticos de métodos etnográficos y escritura científica para miembros de la SCA (presupuesto Bs. 2.500).</div><div class="t-item"><b>3.</b> Presentar los avances investigativos de la SCA en la feria csh y en las jornadas de etnografía.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Resolución/reconocimiento vigente de la SCA y registro de vinculación a proyecto en el sistema ANIDI.</div><div class="ev-item"><b>2.</b> Programa de los talleres de etnografía, listas de asistencia estudiantil y descargos presupuestarios (Bs. 2.500).</div><div class="ev-item"><b>3.</b> Informe anual de actividades investigativas de la SCA avalado por el docente asesor y Dirección de Carrera.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">IDI-3.10.1.2</span>
+              <span class="meta-tag"> (Meta: 2)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Estudiantes de Antropología incorporados formalmente como co-investigadores/auxiliares en proyectos de investigación.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Seleccionar e incorporar formalmente al menos 2 estudiantes destacados de Antropología como asistentes de investigación en el proyecto ANIDI 2027 de la carrera.</div><div class="t-item"><b>2.</b> Supervisar su trabajo de levantamiento etnográfico y co-autoría en el reporte de investigación anual.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Ficha del proyecto en plataforma ANIDI donde constan los 2 estudiantes de Antropología registrados como parte del equipo investigador.</div><div class="ev-item"><b>2.</b> Certificados de participación investigativa emitidos por el IICSH / coordinación de investigación.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">IDI-3.9.2.1</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Proyecto de investigación antropológica y trabajo de campo registrado oficialmente en la plataforma ANIDI.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Formular y registrar en la plataforma oficial ANIDI al menos 1 proyecto anual de investigación antropológica en articulación con el centro de investigación de ciencias sociales (cics - IICSH).</div><div class="t-item"><b>2.</b> Ejecutar el levantamiento de datos etnográficos de campo con apoyo del fondo operativo de Bs. 5.000 e involucrando a docentes DTC y estudiantes de la SCA.</div><div class="t-item"><b>3.</b> Presentar el informe final de investigación ante el IICSH/ANIDI para su validación institucional.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Ficha técnica y código de registro oficial del proyecto de investigación en la plataforma ANIDI.</div><div class="ev-item"><b>2.</b> Informes de avance de trabajo de campo y comprobantes de ejecución presupuestaria (Bs. 5.000).</div><div class="ev-item"><b>3.</b> Informe final de investigación aprobado por el IICSH / coordinación de investigación de Sede.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#9A4A2A;color:#9A4A2A">IDI-3.9.4.4</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Publicación científica no indexada (cuaderno de campo etnográfico, reporte de investigación o boletín antropológico) en DSpace UCB.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Editar y diagramar el cuaderno de investigación etnográfica / reporte de campo anual de la carrera de Antropología.</div><div class="t-item"><b>2.</b> Gestionar la revisión por pares internos y depositar oficialmente la publicación en el repositorio institucional DSpace UCB.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Ejemplar digital/impreso del cuaderno o reporte de investigación antropológica 2027.</div><div class="ev-item"><b>2.</b> Constancia de depósito y enlace permanente (uri/handle) en el repositorio institucional DSpace UCB.</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="sheet-foot">
+      <span>Universidad Católica Boliviana “San Pablo” · Sede Cochabamba · Campus San Luis</span>
+      <span>Cierre de gestión y preparación 2027 · Hoja de seguimiento docente</span>
+      <span>Descargas: ucb.edu.bo</span>
+    </footer>
+  </section>
+  
+  <section class="a4-sheet" id="sheet-fyl">
+    <header class="sheet-top">
+      <div class="brand-col">
+        <img src="UCB Horizontal Azul.png" alt="UCB" class="print-logo">
+        <div>
+          <h1 style="color:#2D5C88">Indicadores PNDU 2027 · Carrera de Filosofía y Letras</h1>
+          <p class="subtitle">Departamento de Ciencias Sociales y Humanas · Cierre de gestión y preparación 2027 · Hoja de ruta para el docente</p>
+        </div>
+      </div>
+      <div class="dl-box">
+        <span class="dl-title">Documentos oficiales:</span>
+        <a href="https://www.ucb.edu.bo/wp-content/uploads/2024/01/Plan-Nacional-de-Desarrollo-Universitario-2024-2033-de-la-U.C.B.pdf" target="_blank" rel="noopener">📄 PNDU 2024–2033 (PDF)</a>
+        <a href="https://www.ucb.edu.bo/wp-content/uploads/2023/05/Modelo-Institucional-UCB-Digital.pdf" target="_blank" rel="noopener">📘 Modelo Institucional (PDF)</a>
+      </div>
+    </header>
+
+    <div class="table-container">
+      <table class="ind-table">
+        <thead>
+          <tr>
+            <th style="width:13%">Área / Código</th>
+            <th style="width:28%">Actividad (Producto 2027)</th>
+            <th style="width:33%">Tareas específicas</th>
+            <th style="width:26%">Evidencias requeridas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="area-divider">
+            <td colspan="4"><b>Área: Interacción Social y Extensión Universitaria (ISEU)</b> · 6 indicadores</td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">ISEU-1.1.1.1</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Programa de inserción laboral y empleabilidad en Filosofía y Letras (feria de empleo Pulso U.C.B., sector editorial, educativo y cultural)</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Desarrollar el taller de preparación laboral, edición de portafolio profesional/académico y competencias para el sector editorial, docencia y gestión cultural dirigido a estudiantes de último año y titulados de Filosofía y Letras (semestre 1/2027).</div><div class="t-item"><b>2.</b> Coordinar la participación activa de Filosofía y Letras y sus instituciones aliadas (editoriales, centros culturales, fundaciones y colegios) en la feria de empleo 'Pulso U.C.B.' y plataforma UCB Talent Connect (semestre 2/2027).</div><div class="t-item"><b>3.</b> Sistematizar el registro de participantes y vinculaciones laborales en coordinación con la unidad de empleabilidad/Alumni.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Programa del taller de preparación laboral, recursos didácticos y lista de asistencia firmada por estudiantes y egresados de Filosofía y Letras.</div><div class="ev-item"><b>2.</b> Reporte oficial y memoria fotográfica de la participación de Filosofía y Letras en la feria de empleo 'Pulso U.C.B. 2027'.</div><div class="ev-item"><b>3.</b> Acta/certificación de cumplimiento de actividad de empleabilidad validada por Dirección de Carrera y coordinación de empleabilidad.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">ISEU-1.1.4.2</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Actividad académica, literaria y cultural ejecutada mediante convenio interinstitucional vigente.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Acordar el cronograma y plan de trabajo anual con una institución cultural, fundación literaria, archivo o centro eclesial con convenio activo.</div><div class="t-item"><b>2.</b> Ejecutar la actividad conjunta (coloquio filosófico-literario, taller de edición o ciclo de lecturas comentadas) con participación de docentes y estudiantes.</div><div class="t-item"><b>3.</b> Emitir el informe conjunto y acta de cumplimiento para el reporte SIPLAN de convenios vigentes.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Copia del convenio vigente y plan de trabajo suscrito con la institución contraparte.</div><div class="ev-item"><b>2.</b> Afiche oficial, programa, listas de asistencia y registro fotográfico de la actividad ejecutada.</div><div class="ev-item"><b>3.</b> Acta de conformidad interinstitucional e informe técnico validado por la dirección de Filosofía y Letras.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">ISEU-1.2.1.6</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Proyecto ejecutado de intercambio cultural, extensión humanística y concientización con organizaciones de la sociedad civil y obras de la Iglesia.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Diseñar el proyecto anual de extensión cultural comunitaria, Filosofía para todos y mediación lectora en alianza con una obra de la Iglesia u organización cultural de la sociedad civil (semestre 1/2027).</div><div class="t-item"><b>2.</b> Ejecutar los ciclos de talleres dialógicos, círculos de lectura y jornadas de reflexión ética y medioambiental con participación de docentes y estudiantes de Filosofía y Letras.</div><div class="t-item"><b>3.</b> Evaluar el alcance comunitario junto a la institución aliada y cerrar la ejecución presupuestaria de Bs. 3.000.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Proyecto de extensión cultural aprobado y carta de acuerdo con la obra de la Iglesia u organización civil aliada.</div><div class="ev-item"><b>2.</b> Programas, listas de participantes, material impreso/audiovisual y comprobantes de gasto por Bs. 3.000.</div><div class="ev-item"><b>3.</b> Acta de cierre y conformidad emitida por la organización beneficiaria y la dirección de Filosofía y Letras.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">ISEU-1.3.1.1</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Participación de titulados (Alumni) de Filosofía y Letras en programas de formación continua y posgrado UCB.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Promocionar entre los graduados de Filosofía y Letras las becas y descuentos Alumni para la maestría en Pensamiento Crítico, diplomado y seminario en Humanidades Digitales.</div><div class="t-item"><b>2.</b> Verificar y registrar la inscripción efectiva de al menos 1 titulado (Alumni) de la carrera en programas de posgrado o Educación Continua UCB.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Campaña informativa dirigida a graduados de Filosofía y Letras sobre beneficios en posgrado y formación continua.</div><div class="ev-item"><b>2.</b> Reporte oficial de matrícula del sistema de posgrado / Educación Continua que acredita al menos 1 Alumni inscrito.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">ISEU-1.3.1.2</span>
+              <span class="meta-tag"> (Meta: 5)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Encuentro y networking facultativo de graduados de Ciencias Sociales y Humanas (capítulo Filosofía y Letras).</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Co-organizar con el Decanato y las carreras de la FCSH el encuentro anual de networking de graduados de Ciencias Sociales y Humanas (semestre 2/2027).</div><div class="t-item"><b>2.</b> Convocar y asegurar la participación activa de al menos 5 graduados (Alumni) de Filosofía y Letras en las mesas de diálogo con empleadores del sector educativo, editorial y cultural.</div><div class="t-item"><b>3.</b> Sistematizar las redes de colaboración profesional, mentorías y oportunidades laborales generadas.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Programa oficial del networking facultativo de graduados FCSH 2027 e invitaciones enviadas a los titulados de Filosofía y Letras.</div><div class="ev-item"><b>2.</b> Planilla de asistencia firmada por al menos 5 Alumni de Filosofía y Letras (verificados en el sistema de graduados).</div><div class="ev-item"><b>3.</b> Informe ejecutivo del evento, memoria fotográfica y respaldos de ejecución de la cuota parte de Bs. 4.000.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">ISEU-1.4.1.1</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Feria anual y foro de Ciencias Sociales y Humanas sobre problemáticas éticas, sociales y crisis actuales.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Diseñar la mesa de análisis ético-filosófico y crítico-literario de Filosofía y Letras dentro de la feria anual de Ciencias Sociales y Humanas 2027.</div><div class="t-item"><b>2.</b> Presentar ensayos, paneles de debate y producciones estudiantiles sobre crisis contemporáneas (crisis democrática, ética de la IA, crisis ecológica).</div><div class="t-item"><b>3.</b> Compilar las conclusiones del panel humanístico en la memoria anual de la facultad.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Convocatoria y programa oficial de la feria anual de Ciencias Sociales y Humanas 2027.</div><div class="ev-item"><b>2.</b> Registro de ponencias/stands de Filosofía y Letras, listas de asistencia y fotografías.</div><div class="ev-item"><b>3.</b> Informe consolidado de la feria FCSH y respaldo de ejecución de la cuota parte de Bs. 500.</div>
+            </td>
+          </tr>
+          <tr class="area-divider">
+            <td colspan="4"><b>Área: Formación y Docencia (FD)</b> · 16 indicadores</td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">FD-2.5.2.1</span>
+              <span class="meta-tag"> (Meta: 5%)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Campaña de promoción del rediseño curricular 2026-2030, técnico superior / salidas intermedias y captación vocacional.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Producir piezas audiovisuales, folletería y contenido digital destacando las ventajas del rediseño curricular de Filosofía y Letras y sus certificaciones/salidas intermedias (enero - marzo y junio - julio 2027).</div><div class="t-item"><b>2.</b> Realizar cafés filosóficos, talleres de escritura creativa y olimpiadas de ensayo/debate para bachilleres en unidades educativas y en el campus UCB.</div><div class="t-item"><b>3.</b> Dar seguimiento directo a los bachilleres interesados junto a marketing y admisiones para lograr un crecimiento >= 5,0% en inscritos de grado.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Material promocional impreso y digital de la nueva malla curricular y comprobantes de ejecución presupuestaria (Bs. 5.000).</div><div class="ev-item"><b>2.</b> Informe de actividades vocacionales en colegios, concursos de ensayo/cafés filosóficos y listado de postulantes.</div><div class="ev-item"><b>3.</b> Reporte oficial SIAAN comparando la matrícula de grado 2026 vs. 2027 (>= 5,0% de crecimiento).</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">FD-2.5.2.2</span>
+              <span class="meta-tag"> (Meta: 0%)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Oferta propia de posgrado de filosofia y Letras.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Gestionar la convocatoria, promoción e inscripción de la maestría en Pensamiento Crítico (egresos Bs. 106.772), 1 diplomado especializado (Bs. 54.500) y 2 cursos/talleres de posgrado (Bs. 26.500).</div><div class="t-item"><b>2.</b> Ejecutar la contratación de docentes nacionales/internacionales de posgrado (Bs. 156.070), provisión de materiales (Bs. 13.947) y gastos operativos (Bs. 17.755), generando el superávit proyectado (ingresos Bs. 440.575).</div><div class="t-item"><b>3.</b> Monitorear el incremento de matrícula posgradual (>= 5,0% respecto a 2026) junto a la escuela de posgrado.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Resoluciones de apertura, cronogramas académicos y reportes oficiales de matriculación en posgrado.</div><div class="ev-item"><b>2.</b> Contratos docentes, actas de notas por módulo y ejecución presupuestaria documentada por Bs. 187.772,00.</div><div class="ev-item"><b>3.</b> Balance económico de posgrado Filosofía y Letras y memoria de cálculo del crecimiento de inscritos (>= 5,0%).</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">FD-2.5.2.3</span>
+              <span class="meta-tag"> (Meta: 7%)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Programa de fidelización estudiantil, tutoría de cohorte y encuentro presencial 2027 - ii jornadas de Filosofía y humanidades.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Ejecutar el programa de tutoría de acompañamiento personalizado y nivelación en lectura/escritura académica para estudiantes de 1er y 2do año.</div><div class="t-item"><b>2.</b> Organizar el encuentro presencial 2027 — 'ii jornadas de Filosofía y humanidades' con mesas de ponencias estudiantiles, recitales literarios y convivencia académica (presupuesto Bs. 5.000).</div><div class="t-item"><b>3.</b> Realizar seguimiento semestral en SIAAN a la rematriculación para mantener la deserción por debajo del 7,5%.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Registro de tutorías académicas y fichas de acompañamiento estudiantil.</div><div class="ev-item"><b>2.</b> Programa oficial, listas de asistencia, certificados, fotografías y rendición de cuentas (Bs. 5.000) de las ii jornadas de Filosofía y humanidades.</div><div class="ev-item"><b>3.</b> Reporte oficial SIAAN de tasa de deserción semestral y anual de Filosofía y Letras.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">FD-2.5.2.6</span>
+              <span class="meta-tag"> (Meta: 30%)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Seguimiento a cohortes de egreso y defensas de grado para incrementar la tasa de graduación bruta.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Realizar el seguimiento individualizado a egresados de cohortes previas mediante seminarios de actualización y acompañamiento de tesis.</div><div class="t-item"><b>2.</b> Agilizar la designación de tribunales lectores y defensas formales para alcanzar >= 30,0% de graduación bruta.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Matriz de seguimiento a egresados y cronograma de defensas de grado 2027.</div><div class="ev-item"><b>2.</b> Actas de defensa de grado firmadas y memoria de cálculo SIAAN de graduación bruta (>= 30,0%).</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">FD-2.5.2.7</span>
+              <span class="meta-tag"> (Meta: 20%)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Consolidación de los talleres de grado i y ii para graduación oportuna (neta) sin pérdida de cohorte.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Asegurar la aprobación del perfil de tesis y primer capítulo en Taller de Grado I, y la conclusión total del documento en Taller de Grado II.</div><div class="t-item"><b>2.</b> Programar las defensas de grado inmediatamente concluido el último semestre de la cohorte (incluyendo modalidad de excelencia académica) para alcanzar >= 20,0%.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Sílabos y cronogramas de coloquios de avance de Taller de Grado I y II.</div><div class="ev-item"><b>2.</b> Actas de defensa oportuna firmadas y reporte estadístico SIAAN de graduación neta (>= 20,0%).</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">FD-2.5.7.1</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Participación de docente propio de Filosofía y Letras en movilidad académica o congreso internacional (presencial o virtual).</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Postular ponencias o conferencias de docentes de Filosofía y Letras en congresos internacionales de Filosofía, literatura o Humanidades Digitales.</div><div class="t-item"><b>2.</b> Registrar formalmente la movilidad docente internacional (presencial o virtual) en la dirección de internacionalización.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Carta de aceptación de ponencia o invitación oficial de la universidad extranjera.</div><div class="ev-item"><b>2.</b> Certificado de participación como ponente/docente invitado e informe registrado en internacionalización UCB.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">FD-2.5.7.2</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Evento académico internacional de Ciencias Sociales y Humanas con profesores/expertos extranjeros visitantes.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Gestionar la invitación y agenda académica de al menos 1 catedrático/investigador extranjero de Filosofía o literatura para el evento académico internacional de la FCSH.</div><div class="t-item"><b>2.</b> Realizar una conferencia magistral y un seminario intensivo con estudiantes y docentes de Filosofía y Letras y de toda la facultad.</div><div class="t-item"><b>3.</b> Registrar la movilidad entrante en internacionalización y ejecutar la cuota presupuestaria de Bs. 15.000.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Carta de invitación oficial, perfil académico del experto extranjero y programa del evento académico internacional FCSH 2027.</div><div class="ev-item"><b>2.</b> Planillas de asistencia a la conferencia magistral y seminario, registro fotográfico y audiovisual.</div><div class="ev-item"><b>3.</b> Certificación de movilidad docente entrante en internacionalización UCB y descargos financieros de los Bs. 15.000.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">FD-2.5.7.3</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Asignatura de Filosofía y Letras con implementación de metodología COIL (collaborative online international learning).</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Vincular una asignatura de Filosofía o literatura con un profesor par de una universidad extranjera (red ODUCAL/CINDA) y diseñar el módulo COIL colaborativo.</div><div class="t-item"><b>2.</b> Desarrollar las sesiones sincrónicas/asincrónicas conjuntas y evaluar los ensayos o proyectos interculturales elaborados por los equipos binacionales de estudiantes.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Sílabo y acuerdo de planificación COIL validado por desarrollo curricular e internacionalización.</div><div class="ev-item"><b>2.</b> Trabajos colaborativos estudiantiles, capturas de sesiones conjuntas y certificación COIL otorgada al docente.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">FD-2.5.7.4</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Movilidad estudiantil internacional saliente de Filosofía y Letras mediante convenios y becas UCB.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Socializar las convocatorias de movilidad estudiantil internacional y acompañar a los postulantes de Filosofía y Letras en la selección de materias homologables.</div><div class="t-item"><b>2.</b> Realizar el seguimiento académico durante el semestre de intercambio y procesar la convalidación de notas al retorno.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Carta de aceptación de la universidad extranjera receptora y acuerdo académico de homologación.</div><div class="ev-item"><b>2.</b> Resolución/acta de convalidación de asignaturas y registro oficial en internacionalización UCB.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">FD-2.5.7.7</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Desarrollo de clases espejo internacionales con universidades socias del exterior</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Programar y ejecutar al menos una clase espejo sincrónica entre un docente de Filosofía y Letras y un catedrático de una universidad extranjera socia.</div><div class="t-item"><b>2.</b> Registrar la actividad y las evidencias de interacción estudiantil ante la dirección de internacionalización.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Plan de clase espejo, afiche de difusión y grabación/capturas de la sesión sincrónica.</div><div class="ev-item"><b>2.</b> Lista de asistencia estudiantil y constancia oficial emitida por internacionalización UCB.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">FD-2.6.1.1</span>
+              <span class="meta-tag"> (Meta: 2)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Cursos/seminarios de Educación Continua orientados al aprendizaje a lo largo de la vida (seminario en Humanidades Digitales y ética de la IA y taller de extensión)</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Diseñar y aprobar la propuesta académica del 'seminario en Humanidades Digitales y ética de la IA' y del curso de formación continua en escritura y Pensamiento Crítico (semestres 1 y 2/2027).</div><div class="t-item"><b>2.</b> Ejecutar ambos cursos de Educación Continua utilizando el laboratorio de Humanidades Digitales y cubriendo costos operativos con la partida de Bs. 2.500.</div><div class="t-item"><b>3.</b> Emitir los certificados de aprobación a través de la unidad de formación continua.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Proyectos académicos aprobados, afiches oficiales de convocatoria y resoluciones de apertura de los 2 cursos.</div><div class="ev-item"><b>2.</b> Listas de inscritos y asistencia, contenidos impartidos y comprobantes de ejecución presupuestaria (Bs. 2.500).</div><div class="ev-item"><b>3.</b> Informes de cierre académico-financiero y registro de certificados emitidos.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">FD-2.7.1.1</span>
+              <span class="meta-tag"> (Meta: 25%)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Docentes de Filosofía y Letras capacitados en formación humanista integral e identidad católica</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Organizar conjuntamente con Pastoral Universitaria el retiro y jornada anual de formación humanista integral e identidad católica para el plantel docente (semestre 1/2027).</div><div class="t-item"><b>2.</b> Desarrollar las sesiones de reflexión antropológico-cristiana, ética docente y diálogo fe-razón asegurando la participación de >= 25,0% de los docentes de la carrera (presupuesto Bs. 3.000).</div><div class="t-item"><b>3.</b> Certificar la capacitación docente y sistematizar su aplicación en las asignaturas humanísticas.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Programa oficial de la jornada de formación humanista integral avalado por Pastoral Universitaria.</div><div class="ev-item"><b>2.</b> Planillas de asistencia firmadas, certificados emitidos y descargos presupuestarios por Bs. 3.000.</div><div class="ev-item"><b>3.</b> Memoria de cálculo que respalda >= 25,0% de docentes capacitados sobre el promedio de docentes de la gestión.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">FD-2.7.1.2</span>
+              <span class="meta-tag"> (Meta: 35%)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Docentes de Filosofía y Letras capacitados en didáctica universitaria, evaluación por competencias y formación pedagógica</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Inscribir semestralmente a los docentes de Filosofía y Letras en los cursos de actualización pedagógica, diseño de rúbricas y metodologías activas de la ddc.</div><div class="t-item"><b>2.</b> Verificar la certificación de al menos el 35,0% del plantel docente de la carrera en la gestión 2027.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Nómina de docentes de Filosofía y Letras participantes en los programas de formación pedagógica de la ddc.</div><div class="ev-item"><b>2.</b> Copias de certificados de aprobación pedagógica y memoria de cálculo (>= 35,0%).</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">FD-2.7.1.3</span>
+              <span class="meta-tag"> (Meta: 35%)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Docentes de Filosofía y Letras capacitados en actualización disciplinar, Humanidades Digitales y análisis de corpus</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Capacitar al plantel docente de Filosofía y Letras en herramientas de Humanidades Digitales, ética de la IA, análisis cualitativo (Atlas.ti) y seminarios disciplinares del IICSH.</div><div class="t-item"><b>2.</b> Consolidar los respaldos de capacitación disciplinar alcanzando >= 35,0% del plantel docente.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Listas de asistencia y certificados de los seminarios de actualización disciplinar y Humanidades Digitales.</div><div class="ev-item"><b>2.</b> Registro docente actualizado y memoria de cálculo (>= 35,0% del plantel docente capacitado).</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">FD-2.7.2.1</span>
+              <span class="meta-tag"> (Meta: 20%)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Plantel docente de Filosofía y Letras con grado académico de especialidad, maestría o doctorado concluido</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Priorizar en las convocatorias docentes de Filosofía y Letras la incorporación de magísteres y doctores en Filosofía, literatura y humanidades.</div><div class="t-item"><b>2.</b> Actualizar y validar junto con recursos humanos el registro de títulos posgraduales del plantel docente 2027.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Expedientes docentes en rr.hh. Con copias legalizadas de títulos de maestría y doctorado.</div><div class="ev-item"><b>2.</b> Matriz oficial de grados académicos validada por rr.hh. Que certifica >= 65,0% en Filosofía y Letras.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">FD-2.8.1.2</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Proceso de autoevaluación de la carrera de Filosofía y Letras concluido con informe final y plan de mejoras</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Constituir la comisión de autoevaluación de Filosofía y Letras y levantar la información documental y estadística de todas las áreas/dimensiones.</div><div class="t-item"><b>2.</b> Aplicar encuestas y grupos focales con estudiantes, docentes, graduados y empleadores, y redactar el informe final de autoevaluación con su plan de mejoras.</div><div class="t-item"><b>3.</b> Presentar y remitir oficialmente el informe final de autoevaluación ante Decanato y la unidad de aseguramiento de la calidad.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Actas de la comisión de autoevaluación y reportes de levantamiento de encuestas por estamento.</div><div class="ev-item"><b>2.</b> Documento del informe final de autoevaluación y plan de mejoras 2027-2030 de Filosofía y Letras.</div><div class="ev-item"><b>3.</b> Constancia oficial de entrega y validación emitida por aseguramiento de la calidad / dirección académica.</div>
+            </td>
+          </tr>
+          <tr class="area-divider">
+            <td colspan="4"><b>Área: Investigación, Desarrollo e Innovación (I+D+i)</b> · 4 indicadores</td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">IDI-3.10.1.1</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Sociedad científica estudiantil de Filosofía y Letras (sof) activa y participando en proyectos registrados en ANIDI</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Acreditar la directiva 2027 y el plan de trabajo de la sociedad científica estudiantil de Filosofía y Letras (sof) y registrarla en el proyecto ANIDI de la carrera.</div><div class="t-item"><b>2.</b> Ejecutar los seminarios y talleres de investigación formativa, hermenéutica y escritura académica para los integrantes de la sof (presupuesto Bs. 2.500).</div><div class="t-item"><b>3.</b> Socializar las investigaciones estudiantiles de la sof en las ii jornadas de Filosofía y humanidades y en la revista académica.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Acta de asamblea y plan operativo de la sof validado institucionalmente por la Dirección de Carrera. / correo institucional remitido a la coordinación facultativa de investigación y al IICSH solicitando la adscripción de la sof a las redes y proyectos ANIDI 2027.</div><div class="ev-item"><b>2.</b> Instrumento de evaluación de competencias investigativas aplicadas por los tutores a los miembros de la sociedad científica.</div><div class="ev-item"><b>3.</b> Informe final de gestión de la sof y ponencias/ensayos presentados en seminarios estudiantiles.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">IDI-3.10.1.2</span>
+              <span class="meta-tag"> (Meta: 2)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Estudiantes de Filosofía y Letras incorporados formalmente en proyectos de investigación en gestión</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Incorporar formalmente al menos 2 estudiantes de la sociedad científica sof como asistentes de investigación en el proyecto ANIDI 2027 de Filosofía y Letras.</div><div class="t-item"><b>2.</b> Guiar su participación en el relevamiento bibliográfico/documental y co-autoría de avances de investigación.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Acta de asignación de estudiantes a líneas de investigación aprobada por Dirección de Carrera. / correo oficial de postulación e incorporación de estudiantes remitido al IICSH.</div><div class="ev-item"><b>2.</b> Registro y rúbrica de seguimiento de horas y tareas de investigación cumplidas por el estudiante. / informe de evaluación de producto académico presentado por el estudiante auxiliar.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">IDI-3.9.2.1</span>
+              <span class="meta-tag"> (Meta: 1)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Proyecto de investigación filosófica/literaria registrado oficialmente en la plataforma ANIDI</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Convocar y formular la propuesta del proyecto de investigación humanística, archivo o corpus literario en articulación con docentes DTC y estudiantes de la sociedad científica sof, vinculada a las líneas del IICSH.</div><div class="t-item"><b>2.</b> Someter la propuesta a revisión y deliberación del consejo de carrera / comisión académica de Filosofía y Letras para evaluar su rigor conceptual, pertinencia metodológica y solvencia ética.</div><div class="t-item"><b>3.</b> Tramitar la postulación formal ante el IICSH y el comité de fondos concursables mediante solicitud oficial y correo electrónico institucional con la memoria técnica y formularios correspondientes.</div><div class="t-item"><b>4.</b> Realizar el seguimiento a la ejecución de las fases de investigación y elaborar los informes técnicos de avance e informe de evaluación de producto investigativo para su validación en la plataforma ANIDI.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Acta de reunión de consejo de carrera o comisión académica de Filosofía y Letras donde se aprueba y prioriza la postulación del proyecto de investigación a los fondos concursables institucionales.</div><div class="ev-item"><b>2.</b> Correo electrónico institucional enviado a la dirección del IICSH solicitando la postulación formal a fondos concursables y acuse de recepción oficial.</div><div class="ev-item"><b>3.</b> Instrumento / rúbrica de evaluación interna de la carrera de Filosofía y Letras que certifica la solvencia epistemológica, metodológica y pertinencia formativa del proyecto.</div><div class="ev-item"><b>4.</b> Informe técnico de evaluación de producto académico (ensayo monográfico, transcripción crítica o artículo especializado) avalado por la Dirección de Carrera para su registro en ANIDI.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-code">
+              <span class="badge" style="border-color:#2D5C88;color:#2D5C88">IDI-3.9.4.4</span>
+              <span class="meta-tag"> (Meta: 2)</span>
+            </td>
+            <td class="col-act">
+              <div class="act-title">Edición digital e impresa de la revista académica y literaria estudiantil y cuadernos de investigación depositados en DSpace UCB.</div>
+            </td>
+            <td class="col-tasks">
+              <div class="t-item"><b>1.</b> Lanzar la convocatoria editorial de la revista académica y literaria estudiantil para recepción de colaboraciones de docentes y estudiantes.</div><div class="t-item"><b>2.</b> Gestionar el proceso de arbitraje ciego y edición técnica a través del comité editorial de Filosofía y Letras.</div><div class="t-item"><b>3.</b> Realizar la maquetación, impresión y trámite de depósito digital en DSpace UCB en coordinación con biblioteca.</div>
+            </td>
+            <td class="col-ev">
+              <div class="ev-item"><b>1.</b> Acta del comité editorial de Filosofía y Letras con el veredicto de selección y aprobación de los textos para publicación.</div><div class="ev-item"><b>2.</b> Hojas de dictamen / evaluación ciega de calidad editorial emitidas por los docentes evaluadores de la carrera.</div><div class="ev-item"><b>3.</b> Correo oficial enviado a biblioteca central / IICSH solicitando la indexación, catalogación y depósito en el repositorio DSpace UCB. / informe de publicación final con ejemplar digital de la revista y constancia de depósito en DSpace UCB.</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="sheet-foot">
+      <span>Universidad Católica Boliviana “San Pablo” · Sede Cochabamba · Campus San Luis</span>
+      <span>Cierre de gestión y preparación 2027 · Hoja de seguimiento docente</span>
+      <span>Descargas: ucb.edu.bo</span>
+    </footer>
+  </section>
+</div>
+
+<script>
+function setView(mode) {
+  document.body.className = mode === 'ant' ? 'show-ant' : (mode === 'fyl' ? 'show-fyl' : 'show-all');
+}
+if (location.hash === '#filosofia-y-letras' || location.hash === '#fyl') setView('fyl');
+else if (location.hash === '#antropologia' || location.hash === '#ant') setView('ant');
+</script>
+</body>
+</html>

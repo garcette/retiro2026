@@ -1,0 +1,1193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación de la Gestión 2026 · Imprimible 4 Páginas Legible y Continuo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+:root {
+  --primary: #1E3A5F;
+  --line: #CBD5E1;
+  --line-light: #E2E8F0;
+  --text: #0F172A;
+  --muted: #475569;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: #E2E8F0;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+/* Toolbar */
+.toolbar {
+  position: sticky; top: 0; z-index: 100;
+  background: #1E293B; color: #fff;
+  padding: 10px 18px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+.toolbar h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.btn-group { display: flex; gap: 8px; align-items: center; }
+.btn {
+  font: inherit; font-size: 12px; font-weight: 600;
+  padding: 7px 15px; border-radius: 6px; cursor: pointer; border: none;
+  background: #2563EB; color: #fff; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn:hover { background: #1D4ED8; }
+.btn.secondary { background: #475569; }
+.btn.secondary:hover { background: #334155; }
+
+/* Page containers: exactly 4 pages continuous */
+.sheet-wrap {
+  max-width: 210mm;
+  margin: 16px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.eval-page {
+  background: #fff;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 8mm 11mm 8mm;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Page Header with UCB logos */
+.eval-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+.hdr-brand { display: flex; align-items: center; gap: 12px; }
+.hdr-logo { height: 38px; width: auto; display: block; }
+.hdr-crest { height: 32px; width: auto; display: block; }
+.eval-hdr h1 {
+  font-size: 14.5px;
+  margin: 0;
+  line-height: 1.15;
+  color: var(--primary);
+  font-weight: 700;
+}
+.eval-hdr .sub {
+  margin: 2px 0 0;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+.hdr-right { display: flex; align-items: center; gap: 8px; }
+.badge-anon {
+  border: 1.5px solid #059669;
+  background: #ECFDF5;
+  color: #047857;
+  font-weight: 700;
+  font-size: 9px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.badge-page {
+  background: #F1F5F9;
+  border: 1px solid var(--line);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 9.5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+/* Context row (legible & compact) */
+.ctx-compact {
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  font-size: 10px;
+}
+.ctx-field b { display: block; color: var(--primary); font-size: 10px; margin-bottom: 4px; }
+.ctx-ops { display: flex; flex-direction: column; gap: 3px; color: #334155; }
+.box {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid #475569;
+  border-radius: 2px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* Scale Key (prominent) */
+.scale-bar {
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  border-radius: 4px;
+  padding: 4px 8px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.8px;
+  color: #1E3A5F;
+  font-weight: 600;
+}
+.scale-bar b { color: #1D4ED8; font-size: 10.5px; }
+
+/* Block Sections */
+.block-section { margin-bottom: 7px; }
+.block-hdr {
+  background: #F1F5F9;
+  border-left: 3.5px solid var(--primary);
+  padding: 3px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.block-letter {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 10px;
+  padding: 1.5px 6px;
+  border-radius: 3px;
+}
+.block-title { font-weight: 700; font-size: 10.8px; color: var(--primary); }
+.block-hint { font-size: 9.5px; color: #64748B; font-weight: 400; }
+
+/* Question Tables */
+.compact-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  line-height: 1.3;
+}
+.compact-table th {
+  background: #F8FAFC;
+  color: #334155;
+  font-size: 9.5px;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  padding: 3.5px 3px;
+  text-align: center;
+}
+.compact-table th:nth-child(2) { text-align: left; padding-left: 6px; }
+.compact-table td {
+  border: 1px solid var(--line-light);
+  padding: 3.5px 5px;
+  vertical-align: middle;
+}
+.q-no { text-align: center; color: #64748B; font-size: 9.5px; font-weight: 700; }
+.q-txt { color: #0F172A; }
+.c-box { text-align: center; color: #64748B; font-size: 13px; font-weight: 600; }
+
+/* Open questions with generous writing lines */
+.open-stack { display: flex; flex-direction: column; gap: 8px; }
+.open-item { margin-bottom: 2px; }
+.open-label { font-size: 10.5px; font-weight: 600; color: #0F172A; display: block; margin-bottom: 4px; }
+.open-lines { display: flex; flex-direction: column; gap: 0; }
+.w-line {
+  border-bottom: 1px solid #CBD5E1;
+  height: 18px;
+}
+
+.diff-box {
+  margin-top: 6px;
+  background: #F8FAFC;
+  border: 1px solid var(--line-light);
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+.diff-label { font-size: 10px; font-weight: 600; color: #1E293B; display: block; margin-bottom: 4px; }
+
+/* Blocks J & K */
+.jk-row { display: flex; gap: 12px; margin-top: 6px; }
+.half { flex: 1; margin-bottom: 0; }
+.check-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 9.8px;
+  padding: 6px 8px;
+  background: #F8FAFC;
+  border: 1px solid var(--line-light);
+  border-radius: 4px;
+}
+.chk-item {
+  display: flex;
+  align-items: center;
+  color: #334155;
+  line-height: 1.25;
+}
+
+/* Thanks Card */
+.thanks-card {
+  margin-top: 8px;
+  background: #EFF6FF;
+  border: 1.5px solid #BFDBFE;
+  border-radius: 6px;
+  padding: 8px 12px;
+  text-align: center;
+}
+.thanks-card b { color: var(--primary); font-size: 11px; }
+.thanks-card p { margin: 2px 0 0; font-size: 9.8px; color: #475569; }
+
+/* Page Footers */
+.eval-foot {
+  border-top: 1px solid var(--line);
+  padding-top: 5px;
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: #64748B;
+}
+
+/* PRINT RULES */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm 10mm;
+  }
+  body {
+    background: #fff !important;
+    color: #0F172A !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .toolbar { display: none !important; }
+  .sheet-wrap {
+    margin: 0 !important;
+    max-width: none !important;
+    gap: 0 !important;
+    display: block !important;
+  }
+  .eval-page {
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+    min-height: auto !important;
+    height: auto !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    padding: 6mm 8mm !important;
+    display: block !important;
+  }
+  .eval-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  .compact-table {
+    page-break-inside: auto !important;
+  }
+  .compact-table tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <h2>Evaluación de la Gestión 2026 · Formato Imprimible (4 Páginas Continuo)</h2>
+    <span style="font-size:12px;opacity:0.85">+25% Legibilidad · Espacio Amplio para Escribir</span>
+  </div>
+  <div class="btn-group">
+    <button class="btn" onclick="window.print()">🖨️ Imprimir (4 Páginas / 2 Hojas Doble Cara)</button>
+    <a class="btn secondary" href="04-Evaluacion_Gestion_2026_Docentes.html">← Volver a Diapositivas</a>
+  </div>
+</div>
+
+<div class="sheet-wrap">
+
+  <!-- PÁGINA 1 DE 4 -->
+  <section class="eval-page">
+    <div>
+      
+  <header class="eval-hdr">
+    <div class="hdr-brand">
+      <img src="UCB Horizontal Azul.png" alt="UCB" class="hdr-logo">
+      <img src="00-UCB-LOGO2.png" alt="UCB" class="hdr-crest">
+      <div>
+        <h1>Evaluación de la Gestión 2026 desde la Mirada Docente</h1>
+        <p class="sub">Departamento de Ciencias Sociales y Humanas · Cierre de gestión y preparación 2027 · Sede Cochabamba</p>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <span class="badge-anon">Anónimo</span>
+      <span class="badge-page">Página 1 de 4</span>
+    </div>
+  </header>
+
+      <!-- Contexto (Sin Dedicación, Sin Híbrida) -->
+      <div class="ctx-compact">
+        <div class="ctx-field">
+          <b>Carrera en la que dictó:</b>
+          <div class="ctx-ops">
+            <span><span class="box"></span>Antropología</span>
+            <span><span class="box"></span>Filosofía y Letras</span>
+            <span><span class="box"></span>Ambas carreras</span>
+            <span><span class="box"></span>Materias de servicio</span>
+          </div>
+        </div>
+        <div class="ctx-field">
+          <b>Semestres con docencia:</b>
+          <div class="ctx-ops">
+            <span><span class="box"></span>Semestre 1-2026</span>
+            <span><span class="box"></span>Semestre 2-2026</span>
+            <span><span class="box"></span>Ambos semestres</span>
+          </div>
+        </div>
+        <div class="ctx-field">
+          <b>Años de docencia en la UCB:</b>
+          <div class="ctx-ops">
+            <span><span class="box"></span>Menos de 2 años</span>
+            <span><span class="box"></span>De 2 a 5 años</span>
+            <span><span class="box"></span>De 6 a 10 años</span>
+            <span><span class="box"></span>Más de 10 años</span>
+          </div>
+        </div>
+        <div class="ctx-field">
+          <b>Modalidad en la que dictó:</b>
+          <div class="ctx-ops">
+            <span><span class="box"></span>Presencial</span>
+            <span><span class="box"></span>Virtual</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Escala de respuestas -->
+      <div class="scale-bar">
+        <span><b>1</b> Muy en desacuerdo</span>
+        <span><b>2</b> En desacuerdo</span>
+        <span><b>3</b> Neutro (Ni de acuerdo ni en desacuerdo)</span>
+        <span><b>4</b> De acuerdo</span>
+        <span><b>5</b> Muy de acuerdo</span>
+        <span><b>NS</b> No sé / no aplica</span>
+      </div>
+
+      <!-- Bloques A y B de corrido -->
+      
+  <div class="block-section">
+    <div class="block-hdr">
+      <span class="block-letter">A</span>
+      <span class="block-title">Mi desempeño docente en 2026</span>
+      <span class="block-hint">(Autoevaluación: responda pensando en su propia práctica.)</span>
+    </div>
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th style="width:28px">N°</th>
+          <th>Criterio / Afirmación</th>
+          <th style="width:28px">1</th>
+          <th style="width:28px">2</th>
+          <th style="width:28px">3</th>
+          <th style="width:28px">4</th>
+          <th style="width:28px">5</th>
+          <th style="width:32px">NS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+      <td class="q-no">1</td>
+      <td class="q-txt">Entregué el programa de asignatura y la planificación en los plazos establecidos.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">2</td>
+      <td class="q-txt">Desarrollé los contenidos y competencias previstos en el programa.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">3</td>
+      <td class="q-txt">Registré asistencia y calificaciones en el sistema dentro de los plazos.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">4</td>
+      <td class="q-txt">Usé estrategias de enseñanza activas, centradas en el estudiante.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">5</td>
+      <td class="q-txt">Evalué por competencias, con criterios que los estudiantes conocían de antemano.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">6</td>
+      <td class="q-txt">Devolví trabajos y exámenes con retroalimentación oportuna.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">7</td>
+      <td class="q-txt">Detecté y acompañé a estudiantes con bajo rendimiento o en riesgo de abandono.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">8</td>
+      <td class="q-txt">Orienté el uso ético y crítico de la inteligencia artificial en mi asignatura.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">9</td>
+      <td class="q-txt">Participé en actualización disciplinar, pedagógica, tecnológica o en humanismo cristiano.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">10</td>
+      <td class="q-txt">Investigué, publiqué o presenté trabajos en eventos académicos.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">11</td>
+      <td class="q-txt">Participé en actividades de la carrera fuera del aula (jornadas, promoción, interacción social).</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="block-section">
+    <div class="block-hdr">
+      <span class="block-letter">B</span>
+      <span class="block-title">Dirección y gestión de la carrera</span>
+      
+    </div>
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th style="width:28px">N°</th>
+          <th>Criterio / Afirmación</th>
+          <th style="width:28px">1</th>
+          <th style="width:28px">2</th>
+          <th style="width:28px">3</th>
+          <th style="width:28px">4</th>
+          <th style="width:28px">5</th>
+          <th style="width:32px">NS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+      <td class="q-no">12</td>
+      <td class="q-txt">La Dirección comunicó a tiempo la información necesaria (calendario, plazos, resoluciones).</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">13</td>
+      <td class="q-txt">Las orientaciones sobre programas, evaluación y procedimientos fueron claras.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">14</td>
+      <td class="q-txt">La Dirección estuvo disponible y respondió a mis consultas.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">15</td>
+      <td class="q-txt">La asignación de materias y horarios fue oportuna y equitativa.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">16</td>
+      <td class="q-txt">Pude participar en las decisiones importantes de la carrera.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">17</td>
+      <td class="q-txt">Recibí seguimiento y apoyo pedagógico para mejorar mi docencia.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">18</td>
+      <td class="q-txt">Los problemas con estudiantes se atendieron con criterio y a tiempo.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">19</td>
+      <td class="q-txt">Mi trabajo docente fue reconocido por la carrera.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr>
+      </tbody>
+    </table>
+  </div>
+    </div>
+
+    <footer class="eval-foot">
+      <span>Universidad Católica Boliviana “San Pablo” · Departamento de Ciencias Sociales y Humanas</span>
+      <span>Por favor continúe en la Página 2 (al reverso) →</span>
+      <span>Página 1 de 4</span>
+    </footer>
+  </section>
+
+  <!-- PÁGINA 2 DE 4 -->
+  <section class="eval-page">
+    <div>
+      
+  <header class="eval-hdr">
+    <div class="hdr-brand">
+      <img src="UCB Horizontal Azul.png" alt="UCB" class="hdr-logo">
+      <img src="00-UCB-LOGO2.png" alt="UCB" class="hdr-crest">
+      <div>
+        <h1>Evaluación de la Gestión 2026 desde la Mirada Docente</h1>
+        <p class="sub">Departamento de Ciencias Sociales y Humanas · Cierre de gestión y preparación 2027 · Sede Cochabamba</p>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <span class="badge-anon">Anónimo</span>
+      <span class="badge-page">Página 2 de 4</span>
+    </div>
+  </header>
+
+      <div class="scale-bar" style="margin-bottom:6px">
+        <span><b>Escala de valoración:</b> 1 = Muy en desacuerdo · 2 = En desacuerdo · 3 = Neutro · 4 = De acuerdo · 5 = Muy de acuerdo · NS = No aplica</span>
+      </div>
+
+      <!-- Bloques C, D, E, F de corrido -->
+      
+  <div class="block-section">
+    <div class="block-hdr">
+      <span class="block-letter">C</span>
+      <span class="block-title">Currículo, rediseño y calidad</span>
+      
+    </div>
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th style="width:28px">N°</th>
+          <th>Criterio / Afirmación</th>
+          <th style="width:28px">1</th>
+          <th style="width:28px">2</th>
+          <th style="width:28px">3</th>
+          <th style="width:28px">4</th>
+          <th style="width:28px">5</th>
+          <th style="width:32px">NS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+      <td class="q-no">20</td>
+      <td class="q-txt">Mi asignatura se articula con el perfil de egreso y con las demás materias del semestre.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">21</td>
+      <td class="q-txt">Hubo coordinación entre los docentes del mismo semestre o área.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">22</td>
+      <td class="q-txt">Conozco el rediseño curricular 2027 y lo que cambia en mi asignatura.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">23</td>
+      <td class="q-txt">Estoy informado sobre la autoevaluación y la acreditación de la carrera.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">24</td>
+      <td class="q-txt">Las modalidades de titulación y el acompañamiento a tesistas funcionaron bien.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="block-section">
+    <div class="block-hdr">
+      <span class="block-letter">D</span>
+      <span class="block-title">Estudiantes y proceso formativo</span>
+      
+    </div>
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th style="width:28px">N°</th>
+          <th>Criterio / Afirmación</th>
+          <th style="width:28px">1</th>
+          <th style="width:28px">2</th>
+          <th style="width:28px">3</th>
+          <th style="width:28px">4</th>
+          <th style="width:28px">5</th>
+          <th style="width:32px">NS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+      <td class="q-no">25</td>
+      <td class="q-txt">Los estudiantes mostraron interés, compromiso y asistencia regular.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">26</td>
+      <td class="q-txt">Los estudiantes llegan con buena lectura y escritura académica.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">27</td>
+      <td class="q-txt">El rendimiento de mis estudiantes fue satisfactorio.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">28</td>
+      <td class="q-txt">Los casos de abandono se detectaron y atendieron a tiempo.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">29</td>
+      <td class="q-txt">Los servicios de apoyo al estudiante (tutoría, bienestar, becas) respondieron cuando se necesitó.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="block-section">
+    <div class="block-hdr">
+      <span class="block-letter">E</span>
+      <span class="block-title">Investigación, interacción social e internacionalización</span>
+      
+    </div>
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th style="width:28px">N°</th>
+          <th>Criterio / Afirmación</th>
+          <th style="width:28px">1</th>
+          <th style="width:28px">2</th>
+          <th style="width:28px">3</th>
+          <th style="width:28px">4</th>
+          <th style="width:28px">5</th>
+          <th style="width:32px">NS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+      <td class="q-no">30</td>
+      <td class="q-txt">La carrera ofrece condiciones e incentivos para investigar y publicar.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">31</td>
+      <td class="q-txt">Los estudiantes tuvieron espacios de investigación (semilleros, sociedad científica, proyectos).</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">32</td>
+      <td class="q-txt">Hubo actividades con la comunidad, instituciones u obras de la Iglesia.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">33</td>
+      <td class="q-txt">Hubo trabajo conjunto entre Antropología y Filosofía y Letras.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">34</td>
+      <td class="q-txt">Tuve oportunidades de movilidad, clases espejo o cursos COIL.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="block-section">
+    <div class="block-hdr">
+      <span class="block-letter">F</span>
+      <span class="block-title">Condiciones de trabajo y recursos</span>
+      
+    </div>
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th style="width:28px">N°</th>
+          <th>Criterio / Afirmación</th>
+          <th style="width:28px">1</th>
+          <th style="width:28px">2</th>
+          <th style="width:28px">3</th>
+          <th style="width:28px">4</th>
+          <th style="width:28px">5</th>
+          <th style="width:32px">NS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+      <td class="q-no">35</td>
+      <td class="q-txt">Las aulas y el equipamiento fueron adecuados.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">36</td>
+      <td class="q-txt">Las plataformas virtuales funcionaron bien para mis clases.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">37</td>
+      <td class="q-txt">Tuve acceso suficiente a biblioteca y bases de datos.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">38</td>
+      <td class="q-txt">La capacitación que ofreció la Universidad fue pertinente para mi trabajo.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">39</td>
+      <td class="q-txt">La carga administrativa que se me pidió fue razonable.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr>
+      </tbody>
+    </table>
+  </div>
+    </div>
+
+    <footer class="eval-foot">
+      <span>Evaluación de la Gestión 2026 desde la Mirada Docente</span>
+      <span>Por favor continúe en la Página 3 →</span>
+      <span>Página 2 de 4</span>
+    </footer>
+  </section>
+
+  <!-- PÁGINA 3 DE 4 -->
+  <section class="eval-page">
+    <div>
+      
+  <header class="eval-hdr">
+    <div class="hdr-brand">
+      <img src="UCB Horizontal Azul.png" alt="UCB" class="hdr-logo">
+      <img src="00-UCB-LOGO2.png" alt="UCB" class="hdr-crest">
+      <div>
+        <h1>Evaluación de la Gestión 2026 desde la Mirada Docente</h1>
+        <p class="sub">Departamento de Ciencias Sociales y Humanas · Cierre de gestión y preparación 2027 · Sede Cochabamba</p>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <span class="badge-anon">Anónimo</span>
+      <span class="badge-page">Página 3 de 4</span>
+    </div>
+  </header>
+
+      <div class="scale-bar" style="margin-bottom:6px">
+        <span><b>Escala de valoración:</b> 1 = Muy en desacuerdo · 2 = En desacuerdo · 3 = Neutro · 4 = De acuerdo · 5 = Muy de acuerdo · NS = No aplica</span>
+      </div>
+
+      <!-- Bloques G, H y Bloque I Parte 1 de corrido -->
+      
+  <div class="block-section">
+    <div class="block-hdr">
+      <span class="block-letter">G</span>
+      <span class="block-title">Comunidad e identidad</span>
+      
+    </div>
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th style="width:28px">N°</th>
+          <th>Criterio / Afirmación</th>
+          <th style="width:28px">1</th>
+          <th style="width:28px">2</th>
+          <th style="width:28px">3</th>
+          <th style="width:28px">4</th>
+          <th style="width:28px">5</th>
+          <th style="width:32px">NS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+      <td class="q-no">40</td>
+      <td class="q-txt">Siento que pertenezco a una comunidad académica.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">41</td>
+      <td class="q-txt">El trato entre colegas fue cordial y respetuoso.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">42</td>
+      <td class="q-txt">Los valores de la Universidad se viven en la vida diaria de la carrera.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr><tr>
+      <td class="q-no">43</td>
+      <td class="q-txt">Estoy dispuesto a asumir compromisos concretos con la carrera en 2027.</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+      <td class="c-box">○</td>
+    </tr>
+      </tbody>
+    </table>
+  </div>
+<div class="block-section">
+  <div class="block-hdr">
+    <span class="block-letter">H</span>
+    <span class="block-title">Valoración global (1 = muy deficiente · 5 = excelente)</span>
+  </div>
+  <table class="compact-table">
+    <thead>
+      <tr>
+        <th style="width:28px">#</th>
+        <th>Aspecto evaluado</th>
+        <th style="width:28px">1</th>
+        <th style="width:28px">2</th>
+        <th style="width:28px">3</th>
+        <th style="width:28px">4</th>
+        <th style="width:28px">5</th>
+        <th style="width:32px">NS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="q-no">1</td>
+        <td class="q-txt"><b>Semestre 1-2026</b></td>
+        <td class="c-box">○</td><td class="c-box">○</td><td class="c-box">○</td><td class="c-box">○</td><td class="c-box">○</td><td class="c-box">○</td>
+      </tr><tr>
+        <td class="q-no">2</td>
+        <td class="q-txt"><b>Semestre 2-2026</b></td>
+        <td class="c-box">○</td><td class="c-box">○</td><td class="c-box">○</td><td class="c-box">○</td><td class="c-box">○</td><td class="c-box">○</td>
+      </tr><tr>
+        <td class="q-no">3</td>
+        <td class="q-txt"><b>Gestión de la Dirección de Carrera en 2026</b></td>
+        <td class="c-box">○</td><td class="c-box">○</td><td class="c-box">○</td><td class="c-box">○</td><td class="c-box">○</td><td class="c-box">○</td>
+      </tr><tr>
+        <td class="q-no">4</td>
+        <td class="q-txt"><b>Mi propio desempeño docente en 2026</b></td>
+        <td class="c-box">○</td><td class="c-box">○</td><td class="c-box">○</td><td class="c-box">○</td><td class="c-box">○</td><td class="c-box">○</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="diff-box">
+    <span class="diff-label">Si hubo diferencias notorias entre semestres, ¿a qué se debieron?:</span>
+    <div class="w-line"></div>
+    <div class="w-line"></div>
+  </div>
+</div>
+<div class="block-section">
+  <div class="block-hdr">
+    <span class="block-letter">I</span>
+    <span class="block-title">Sugerencias y propuestas para la gestión (Parte 1)</span>
+  </div>
+  <div class="open-stack">
+    
+    <div class="open-item">
+      <span class="open-label"><b>1.</b> El principal logro de la carrera en 2026 fue:</span>
+      <div class="open-lines">
+        <div class="w-line"></div>
+        <div class="w-line"></div>
+        <div class="w-line"></div>
+      </div>
+    </div>
+    <div class="open-item">
+      <span class="open-label"><b>2.</b> La mayor dificultad que enfrenté en mi docencia fue:</span>
+      <div class="open-lines">
+        <div class="w-line"></div>
+        <div class="w-line"></div>
+        <div class="w-line"></div>
+      </div>
+    </div>
+    <div class="open-item">
+      <span class="open-label"><b>3.</b> Algo que la Dirección debe conservar:</span>
+      <div class="open-lines">
+        <div class="w-line"></div>
+        <div class="w-line"></div>
+        <div class="w-line"></div>
+      </div>
+    </div>
+  </div>
+</div>
+    </div>
+
+    <footer class="eval-foot">
+      <span>Evaluación de la Gestión 2026 desde la Mirada Docente</span>
+      <span>Por favor continúe en la Página 4 (al reverso) →</span>
+      <span>Página 3 de 4</span>
+    </footer>
+  </section>
+
+  <!-- PÁGINA 4 DE 4 -->
+  <section class="eval-page">
+    <div>
+      
+  <header class="eval-hdr">
+    <div class="hdr-brand">
+      <img src="UCB Horizontal Azul.png" alt="UCB" class="hdr-logo">
+      <img src="00-UCB-LOGO2.png" alt="UCB" class="hdr-crest">
+      <div>
+        <h1>Evaluación de la Gestión 2026 desde la Mirada Docente</h1>
+        <p class="sub">Departamento de Ciencias Sociales y Humanas · Cierre de gestión y preparación 2027 · Sede Cochabamba</p>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <span class="badge-anon">Anónimo</span>
+      <span class="badge-page">Página 4 de 4</span>
+    </div>
+  </header>
+
+      <!-- Bloque I Parte 2, Bloques J y K de corrido -->
+      
+<div class="block-section">
+  <div class="block-hdr">
+    <span class="block-letter">I</span>
+    <span class="block-title">Sugerencias y propuestas para la gestión (Parte 2)</span>
+  </div>
+  <div class="open-stack">
+    
+    <div class="open-item">
+      <span class="open-label"><b>4.</b> Algo que la Dirección debe cambiar o mejorar:</span>
+      <div class="open-lines">
+        <div class="w-line"></div>
+        <div class="w-line"></div>
+        <div class="w-line"></div>
+      </div>
+    </div>
+    <div class="open-item">
+      <span class="open-label"><b>5.</b> Lo que necesito de la Dirección para mejorar mi docencia en 2027:</span>
+      <div class="open-lines">
+        <div class="w-line"></div>
+        <div class="w-line"></div>
+        <div class="w-line"></div>
+      </div>
+    </div>
+    <div class="open-item">
+      <span class="open-label"><b>6.</b> Mi propuesta prioritaria para el semestre 1-2027:</span>
+      <div class="open-lines">
+        <div class="w-line"></div>
+        <div class="w-line"></div>
+        <div class="w-line"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="jk-row">
+  <div class="block-section half">
+    <div class="block-hdr">
+      <span class="block-letter">J</span>
+      <span class="block-title">Formación que necesito en 2027</span>
+      <span class="block-hint">(marque hasta 3)</span>
+    </div>
+    <div class="check-grid">
+      <label class="chk-item"><span class="box"></span> Evaluación por competencias</label><label class="chk-item"><span class="box"></span> Didáctica activa</label><label class="chk-item"><span class="box"></span> Docencia híbrida y virtual</label><label class="chk-item"><span class="box"></span> Inteligencia artificial en la docencia</label><label class="chk-item"><span class="box"></span> Investigación y publicación</label><label class="chk-item"><span class="box"></span> Escritura académica</label><label class="chk-item"><span class="box"></span> Tutoría de tesis</label><label class="chk-item"><span class="box"></span> Humanismo cristiano</label>
+      <label class="chk-item"><span class="box"></span> Otra: ________________________________</label>
+    </div>
+  </div>
+  <div class="block-section half">
+    <div class="block-hdr">
+      <span class="block-letter">K</span>
+      <span class="block-title">Dónde quiero aportar en 2027</span>
+      <span class="block-hint">(comisiones)</span>
+    </div>
+    <div class="check-grid">
+      <label class="chk-item"><span class="box"></span> Programas de asignatura del rediseño</label><label class="chk-item"><span class="box"></span> Normativa interna de la carrera</label><label class="chk-item"><span class="box"></span> Autoevaluación y acreditación</label><label class="chk-item"><span class="box"></span> Investigación y publicaciones</label><label class="chk-item"><span class="box"></span> Jornadas académicas y conversatorios</label><label class="chk-item"><span class="box"></span> Promoción y captación de estudiantes</label><label class="chk-item"><span class="box"></span> Tutoría y Talleres de Grado</label><label class="chk-item"><span class="box"></span> Interacción social y proyecto social</label><label class="chk-item"><span class="box"></span> Internacionalización y movilidad</label>
+    </div>
+  </div>
+</div>
+
+<div class="thanks-card">
+  <b>¡Muchas gracias por su compromiso y aporte con la carrera!</b>
+  <p>Por favor entregue este instrumento anónimo en el buzón durante el refrigerio.</p>
+</div>
+    </div>
+
+    <footer class="eval-foot">
+      <span>¡Muchas gracias por su compromiso con la carrera y la Universidad Católica Boliviana!</span>
+      <span>Fin del instrumento de evaluación</span>
+      <span>Página 4 de 4</span>
+    </footer>
+  </section>
+
+</div>
+
+</body>
+</html>

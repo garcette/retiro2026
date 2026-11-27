@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retiro Docente 2026 · Cierre de Gestión y Proyección 2027 | UCB Cochabamba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Public+Sans:wght@300;400;500;600;700&display=swap">
+  <style>
+    :root {
+      --navy: #0F2438;
+      --navy-light: #1C3652;
+      --fyl: #24527A;
+      --fyl-soft: #EBF3F8;
+      --antro: #9E431E;
+      --antro-soft: #FDF3EE;
+      --gold: #A3792C;
+      --gold-soft: #FDF8ED;
+      --bg: #F5F6F3;
+      --surface: #FFFFFF;
+      --ink: #1C2633;
+      --ink-soft: #4F5A68;
+      --ink-muted: #738090;
+      --border: #DDE2E6;
+      --border-light: #EBEFEA;
+      --serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+      --sans: 'Public Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --shadow-sm: 0 2px 6px rgba(15, 36, 56, 0.05);
+      --shadow-md: 0 6px 18px rgba(15, 36, 56, 0.08);
+      --shadow-lg: 0 14px 32px rgba(15, 36, 56, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* BARRA SUPERIOR DE NAVEGACIÓN GLOBAL */
+    .global-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 36, 56, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0 24px;
+    }
+
+    .global-nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+
+    .nav-brand-badge {
+      background: var(--gold);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .nav-brand-text {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #D3DCE6;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-links a.active {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.16);
+      font-weight: 600;
+    }
+
+    .nav-btn-print {
+      background: #FFFFFF !important;
+      color: var(--navy) !important;
+      font-weight: 600 !important;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-btn-print:hover {
+      background: #F1F4F8 !important;
+      transform: translateY(-1px);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .wrapper {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* ENCABEZADO INSTITUCIONAL */
+    .institution-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 44px 48px;
+      margin-bottom: 36px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .institution-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--antro) 50%, var(--fyl) 100%);
+    }
+
+    .inst-sup {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .inst-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .inst-dep {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--border-light);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .main-title {
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .main-subtitle {
+      font-size: 18px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+      margin-bottom: 24px;
+      max-width: 900px;
+    }
+
+    .event-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-item strong {
+      color: var(--ink);
+    }
+
+    .tag-carrera {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .tag-ant {
+      background: var(--antro-soft);
+      color: var(--antro);
+      border: 1px solid rgba(158, 67, 30, 0.2);
+    }
+
+    .tag-fyl {
+      background: var(--fyl-soft);
+      color: var(--fyl);
+      border: 1px solid rgba(36, 82, 122, 0.2);
+    }
+
+    /* SECCIONES EDITORIALES */
+    .grid-intro {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-intro {
+        grid-template-columns: 1fr;
+      }
+      .institution-header {
+        padding: 28px 24px;
+      }
+      .main-title {
+        font-size: 28px;
+      }
+    }
+
+    .card-editorial {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 36px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .prose p {
+      margin-bottom: 16px;
+      color: var(--ink);
+      font-size: 15.5px;
+      line-height: 1.7;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose-quote {
+      border-left: 3px solid var(--navy);
+      padding: 12px 18px;
+      margin: 20px 0;
+      background: #F9FAFC;
+      font-family: var(--serif);
+      font-size: 17.5px;
+      font-style: italic;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .objectives-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .objective-card {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      background: var(--bg);
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+    }
+
+    .obj-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .obj-text strong {
+      display: block;
+      color: var(--navy);
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .obj-text p {
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* CRONOGRAMA DE LA JORNADA */
+    .schedule-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 40px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .schedule-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 18px;
+    }
+
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 20px;
+      bottom: 20px;
+      left: 78px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    @media (max-width: 680px) {
+      .timeline::before {
+        display: none;
+      }
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 24px;
+      position: relative;
+    }
+
+    @media (max-width: 680px) {
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    .time-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .time-badge .badge-bubble {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 0 0 2px var(--navy);
+      z-index: 2;
+    }
+
+    .time-badge.break .badge-bubble {
+      background: var(--gold);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+
+    .time-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 22px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .timeline-card:hover {
+      box-shadow: var(--shadow-sm);
+      border-color: #B0BAC4;
+    }
+
+    .timeline-card.highlight {
+      background: #FAF8F4;
+      border-left: 4px solid var(--gold);
+    }
+
+    .timeline-card.presentation-1 {
+      border-left: 4px solid var(--antro);
+    }
+
+    .timeline-card.presentation-2 {
+      border-left: 4px solid var(--fyl);
+    }
+
+    .card-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .act-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .tag-intro { background: #EEF2F6; color: var(--navy); }
+    .tag-pres1 { background: var(--antro-soft); color: var(--antro); }
+    .tag-pres2 { background: var(--fyl-soft); color: var(--fyl); }
+    .tag-eval { background: var(--gold-soft); color: var(--gold); }
+    .tag-close { background: #EAECE8; color: #2B452D; }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .card-action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+      padding: 5px 12px;
+      background: var(--bg);
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .card-action-link:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    /* MÓDULOS DE NAVEGACIÓN (TARJETAS GRANDES) */
+    .modules-section {
+      margin-bottom: 40px;
+    }
+
+    .modules-header {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .modules-header .section-title {
+      font-size: 28px;
+    }
+
+    .modules-header p {
+      font-size: 16px;
+      color: var(--ink-soft);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .module-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .module-item:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #BAC3CB;
+    }
+
+    .module-badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+
+    .badge-mod1 { background: var(--antro-soft); color: var(--antro); border: 1px solid rgba(158, 67, 30, 0.25); }
+    .badge-mod2 { background: var(--fyl-soft); color: var(--fyl); border: 1px solid rgba(36, 82, 122, 0.25); }
+    .badge-mod3 { background: #E9F4EF; color: #1E6B47; border: 1px solid rgba(30, 107, 71, 0.25); }
+    .badge-mod4 { background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(163, 121, 44, 0.25); }
+    .badge-mod5 { background: #F3EDF8; color: #5B307C; border: 1px solid rgba(91, 48, 124, 0.25); }
+
+    .module-item h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .module-item p {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .module-features {
+      list-style: none;
+      margin-bottom: 24px;
+      font-size: 13.5px;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .module-features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .module-features li::before {
+      content: "•";
+      color: var(--ink-muted);
+      font-weight: bold;
+    }
+
+    .module-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-light);
+      box-shadow: 0 4px 10px rgba(15, 36, 56, 0.2);
+    }
+
+    .btn-special-print {
+      background: #733020;
+      color: #FFFFFF;
+    }
+
+    .btn-special-print:hover {
+      background: #8E3D29;
+      box-shadow: 0 4px 10px rgba(115, 48, 32, 0.25);
+    }
+
+    /* BANNER DE DESCARGA / IMPRESIÓN DIRECTA */
+    .print-banner {
+      background: linear-gradient(135deg, #0F2438 0%, #1A3E5C 100%);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 36px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 800px) {
+      .print-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px 24px;
+      }
+    }
+
+    .print-banner-text h3 {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+
+    .print-banner-text p {
+      font-size: 15px;
+      color: #D2DCE6;
+      line-height: 1.5;
+      max-width: 620px;
+    }
+
+    .print-banner-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-banner {
+      background: #FFFFFF;
+      color: var(--navy);
+      padding: 13px 22px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 14.5px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: all 0.2s;
+    }
+
+    .btn-banner:hover {
+      background: #F2F5F8;
+      transform: translateY(-2px);
+    }
+
+    /* PIE DE PÁGINA */
+    footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 36px 24px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .footer-content {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-content strong {
+      color: var(--navy);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN SUPERIOR GLOBAL -->
+  <header class="global-nav">
+    <div class="global-nav-container">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-brand-badge">Retiro 2026</span>
+        <span class="nav-brand-text">UCB Cochabamba</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Inicio</a></li>
+          <li><a href="01-Rediseños Curriculares 2027.html">1. Rediseños 2027</a></li>
+          <li><a href="02-PNDU 2024–2033 lo esencial para docentes.html">2. PNDU 2024–2033</a></li>
+          <li><a href="03-Indicadores PNDU 2027.html">3. Indicadores 2027</a></li>
+          <li><a href="04-Evaluacion_Gestion_2026_Docentes.html">4. Evaluación 2026</a></li>
+          <li><a href="material-imprimible.html" class="nav-btn-print">🖨️ Dossier Imprimible</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrapper">
+    <!-- ENCABEZADO INSTITUCIONAL -->
+    <header class="institution-header">
+      <div class="inst-sup">
+        <span class="inst-name">Universidad Católica Boliviana “San Pablo” · Sede Cochabamba</span>
+        <span class="inst-dep">Departamento de Ciencias Sociales y Humanas</span>
+      </div>
+      <h1 class="main-title">Retiro Docente · Evaluación de Gestión 2026 y Proyección 2027</h1>
+      <p class="main-subtitle">
+        Una jornada colegiada para evaluar el camino recorrido en el semestre 2-2026, socializar la arquitectura de los nuevos <strong>Rediseños Curriculares 2027</strong>, y alinear nuestros compromisos pedagógicos e investigativos con el <strong>PNDU 2024–2033</strong>.
+      </p>
+
+      <div class="event-meta-bar">
+        <div class="meta-item">
+          <span>📅</span> <strong>Viernes, 27 de noviembre de 2026</strong>
+        </div>
+        <div class="meta-item">
+          <span>⏰</span> <strong>13:00 a 17:00 hrs.</strong>
+        </div>
+        <div class="meta-item">
+          <span>📍</span> <strong>Campus San Luis</strong>
+        </div>
+        <div class="meta-item" style="margin-left: auto;">
+          <span class="tag-carrera tag-ant">Antropología</span>
+          <span class="tag-carrera tag-fyl">Filosofía y Letras</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- INTRODUCCIÓN EDITORIAL: OBJETIVOS Y SENTIDO PEDAGÓGICO -->
+    <div class="grid-intro">
+      <!-- COLUMNA 1: LA IMPORTANCIA DE LAS REUNIONES DE CONCLUSIÓN -->
+      <section class="card-editorial prose">
+        <span class="section-eyebrow">Fundamentación Colegiada</span>
+        <h2 class="section-title">El valor pedagógico de cerrar para proyectar</h2>
+        
+        <p>
+          En la vida universitaria contemporánea, la inercia del calendario académico suele empujarnos a cerrar semestres como si se tratara exclusivamente de un trámite administrativo: consignar calificaciones finales en el sistema, firmar actas y dispersarnos hacia el receso. Sin embargo, cuando una comunidad docente renuncia al espacio colectivo de balance, corre el riesgo de repetir inadvertidamente dificultades no discutidas o de desaprovechar los aprendizajes pedagógicos logrados en el aula.
+        </p>
+
+        <div class="prose-quote">
+          “Evaluar colegiadamente la gestión que concluye no es fiscalizar: es hacer memoria colectiva del aprendizaje, escuchar la voz de quienes sostienen el aula y sentar las bases éticas y pedagógicas del próximo semestre.”
+        </div>
+
+        <p>
+          Las reuniones de conclusión de gestión representan una <strong>pausa reflexiva insustituible</strong>. Nos permiten contrastar lo formulado en el programa analítico con la experiencia viva de nuestros estudiantes; reconocer las asimetrías de rendimiento; ponderar el clima de aprendizaje y deliberar sobre las condiciones reales del trabajo académico.
+        </p>
+
+        <p>
+          Encarar el <strong>semestre 1-2027</strong> de la mejor manera exige anticipación. Las dos carreras de nuestro departamento —Antropología y Filosofía y Letras— están dando un paso decisivo con sus nuevos rediseños curriculares y su articulación al Plan Nacional de Desarrollo Universitario (PNDU 2024–2033). Ningún cambio curricular tiene vida en los escritorios ni en las resoluciones rectorales si no cobra sentido en la convicción y en la práctica cotidiana de cada docente.
+        </p>
+      </section>
+
+      <!-- COLUMNA 2: OBJETIVOS DE LA REUNIÓN -->
+      <section class="card-editorial">
+        <span class="section-eyebrow">Horizonte del Retiro</span>
+        <h2 class="section-title">Objetivos de la Jornada</h2>
+        
+        <p style="font-size: 15px; color: var(--ink-soft); margin-bottom: 8px;">
+          Esta jornada de trabajo ha sido diseñada para alcanzar cuatro propósitos fundamentales y complementarios:
+        </p>
+
+        <div class="objectives-list">
+          <div class="objective-card">
+            <div class="obj-num">1</div>
+            <div class="obj-text">
+              <strong>Evaluar participativamente la gestión 2026</strong>
+              <p>Recoger la mirada sincera y estructurada de cada docente sobre el desempeño pedagógico, el acompañamiento estudiantil y la gestión de la carrera.</p>
+            </div>
+          </div>
+
+          <div class="objective-card">
+            <div class="obj-num">2</div>
+            <div class="obj-text">
+              <strong>Socializar los Rediseños Curriculares 2027</strong>
+              <p>Conocer a fondo la arquitectura común, los tres ciclos formativos, las salidas intermedias a Técnico Superior y el enfoque por competencias de ambas carreras.</p>
+            </div>
+          </div>
+
+          <div class="objective-card">
+            <div class="obj-num">3</div>
+            <div class="obj-text">
+              <strong>Alinear compromisos con el PNDU 2024–2033</strong>
+              <p>Traducir las directrices del plan decenal en metas concretas para el cuerpo docente: actualización pedagógica, semilleros, publicaciones y vinculación social.</p>
+            </div>
+          </div>
+
+          <div class="objective-card">
+            <div class="obj-num">4</div>
+            <div class="obj-text">
+              <strong>Consolidar acuerdos para el semestre 1-2027</strong>
+              <p>Definir la adecuación de programas analíticos, metodologías híbridas y el cronograma de preparación para iniciar el nuevo semestre sin improvisaciones.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- BANNER DE ACCESO RÁPIDO A MATERIAL IMPRIMIBLE -->
+    <section class="print-banner">
+      <div class="print-banner-text">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+          <span style="background: var(--gold); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; text-transform: uppercase;">Material para la reunión</span>
+          <span style="color: #A0C0DC; font-size: 13px;">Formato A4 optimizado</span>
+        </div>
+        <h3>Cuaderno de Trabajo y Acompañamiento Docente</h3>
+        <p>
+          Versión imprimible consolidada que contiene la guía estructurada de seguimiento para cada presentación, el resumen de indicadores, y el instrumento de evaluación docente listo para responder a mano durante el refrigerio.
+        </p>
+      </div>
+      <div class="print-banner-actions">
+        <a href="material-imprimible.html" class="btn-banner">
+          <span>🖨️ Abrir Versión Imprimible</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CRONOGRAMA OFICIAL DE LA JORNADA -->
+    <section class="schedule-section">
+      <div class="schedule-header">
+        <div>
+          <span class="section-eyebrow">Programa Horario</span>
+          <h2 class="section-title" style="margin-bottom: 4px;">Cronograma del Retiro Docente</h2>
+          <p style="font-size: 14.5px; color: var(--ink-soft); margin: 0;">Jornada continua de diálogo, análisis curricular y evaluación compartida.</p>
+        </div>
+        <div style="font-size: 13.5px; font-weight: 600; color: var(--navy); background: var(--bg); padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border);">
+          Duración total: 4 horas pedagógicas
+        </div>
+      </div>
+
+      <div class="timeline">
+        <!-- 13:00 -->
+        <div class="timeline-item">
+          <div class="time-badge">
+            <span class="badge-bubble"></span>
+            <span class="time-text">13:00 – 13:30</span>
+          </div>
+          <div class="timeline-card">
+            <div class="card-meta-line">
+              <span class="act-tag tag-intro">Recepción</span>
+              <span style="font-size: 12px; color: var(--ink-muted);">30 minutos · Sala de Consejo / Campus San Luis</span>
+            </div>
+            <h4 class="card-title">Registro de docentes y entrega de material de trabajo</h4>
+            <p class="card-desc">
+              Bienvenida al plantel docente de Antropología y de Filosofía y Letras. Registro de asistencia, firma de actas de recepción y entrega de la carpeta institucional con el <strong>Cuaderno de Trabajo y Acompañamiento Docente impreso</strong> para seguir las exposiciones y consignar apuntes personales.
+            </p>
+          </div>
+        </div>
+
+        <!-- 13:30 -->
+        <div class="timeline-item">
+          <div class="time-badge">
+            <span class="badge-bubble"></span>
+            <span class="time-text">13:30 – 14:30</span>
+          </div>
+          <div class="timeline-card presentation-1">
+            <div class="card-meta-line">
+              <span class="act-tag tag-pres1">Bloque 1 · Presentación y Diálogo</span>
+              <span style="font-size: 12px; color: var(--ink-muted);">60 minutos (35 min exposición + 25 min diálogo)</span>
+            </div>
+            <h4 class="card-title">Dos carreras, un mismo horizonte: Rediseños Curriculares 2027</h4>
+            <p class="card-desc">
+              Socialización de la nueva arquitectura curricular compartida: los tres ciclos de formación (Básico, Intermedio y Avanzado), la salida intermedia de Técnico Universitario Superior a los 6 semestres, las asignaturas de Formación Humano Cristiana (FHC), la articulación con maestrías y minors, y el rol activo del docente en la adecuación de programas de asignaturas y docencia híbrida.
+            </p>
+            <a href="01-Rediseños Curriculares 2027.html" class="card-action-link">
+              <span>Diapositivas: Rediseños Curriculares 2027 &rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 14:30 -->
+        <div class="timeline-item">
+          <div class="time-badge">
+            <span class="badge-bubble"></span>
+            <span class="time-text">14:30 – 15:30</span>
+          </div>
+          <div class="timeline-card presentation-2">
+            <div class="card-meta-line">
+              <span class="act-tag tag-pres2">Bloque 2 · Planificación Estratégica</span>
+              <span style="font-size: 12px; color: var(--ink-muted);">60 minutos (30 min exposición + 30 min análisis de indicadores)</span>
+            </div>
+            <h4 class="card-title">El mapa de la próxima década: PNDU 2024–2033 e Indicadores 2027</h4>
+            <p class="card-desc">
+              Presentación de las líneas matrices del Plan Nacional de Desarrollo Universitario: la transición desde el PEI anterior hacia un plan enfocado; las tres funciones sustantivas (Interacción Social, Formación/Docencia, I+D+i) centradas en la identidad católica en salida; y la revisión de las metas e indicadores prioritarios 2027 para el cuerpo docente de nuestras carreras.
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="02-PNDU 2024–2033 lo esencial para docentes.html" class="card-action-link">
+                <span>Diapositivas: PNDU 2024–2033 &rarr;</span>
+              </a>
+              <a href="03-Indicadores PNDU 2027.html" class="card-action-link">
+                <span>Matriz de Indicadores 2027 &rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 15:30 -->
+        <div class="timeline-item">
+          <div class="time-badge break">
+            <span class="badge-bubble"></span>
+            <span class="time-text">15:30 – 16:15</span>
+          </div>
+          <div class="timeline-card highlight">
+            <div class="card-meta-line">
+              <span class="act-tag tag-eval">Refrigerio & Evaluación Colegiada</span>
+              <span style="font-size: 12px; color: var(--ink-muted);">45 minutos · Patio / Salón de Confraternización</span>
+            </div>
+            <h4 class="card-title">Refrigerio de confraternización y Evaluación del Semestre 2-2026</h4>
+            <p class="card-desc">
+              Espacio distendido de encuentro fraterno entre colegas. De manera paralela, cada docente completará de forma reflexiva y sincera el <strong>Instrumento de Evaluación de la Gestión 2026 desde la mirada docente</strong> (disponible en la carpeta impresa o en digital), abarcando desempeño docente, gestión de la carrera, currículo, estudiantes, investigación y necesidades de formación para 2027.
+            </p>
+            <a href="04-Evaluacion_Gestion_2026_Docentes.html" class="card-action-link">
+              <span>Formulario Digital de Evaluación 2026 &rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 16:15 -->
+        <div class="timeline-item">
+          <div class="time-badge">
+            <span class="badge-bubble"></span>
+            <span class="time-text">16:15 – 17:00</span>
+          </div>
+          <div class="timeline-card">
+            <div class="card-meta-line">
+              <span class="act-tag tag-close">Bloque 3 · Plenaria y Cierre</span>
+              <span style="font-size: 12px; color: var(--ink-muted);">45 minutos</span>
+            </div>
+            <h4 class="card-title">Plenaria de síntesis: Acuerdos, compromisos y proyección 1-2027</h4>
+            <p class="card-desc">
+              Puesta en común de las sugerencias y necesidades identificadas. Firma de compromisos docentes de cara al semestre 1-2027 (actualización de programas analíticos por competencias, iniciativas de investigación o extensión, y cursos de capacitación). Conclusiones de las Direcciones de Carrera y brindis de honor de fin de gestión.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULOS DE TRABAJO (NAVEGACIÓN ORDENADA) -->
+    <section class="modules-section">
+      <div class="modules-header">
+        <span class="section-eyebrow">Estructura Digital del Encuentro</span>
+        <h2 class="section-title">Módulos y Materiales de Consulta</h2>
+        <p>Haga clic en cualquiera de los módulos para acceder directamente a las presentaciones interactivas, las matrices de seguimiento y los instrumentos de trabajo.</p>
+      </div>
+
+      <div class="modules-grid">
+        <!-- MÓDULO 1 -->
+        <article class="module-item">
+          <div>
+            <span class="module-badge-top badge-mod1">Módulo 1 · Presentación</span>
+            <h3>Rediseños Curriculares 2027</h3>
+            <p>
+              Presentación completa de la propuesta académica para Antropología y Filosofía y Letras. Análisis de los antecedentes externos, duración de 9 semestres, los tres ciclos formativos y el rol docente en la implementación.
+            </p>
+            <ul class="module-features">
+              <li>12 diapositivas estructuradas con notas de orador</li>
+              <li>Cuadro comparativo detallado de mallas y créditos</li>
+              <li>Explicación de las salidas intermedias a Técnico Superior</li>
+              <li>Calendario de hitos de entrega para 2027</li>
+            </ul>
+          </div>
+          <a href="01-Rediseños Curriculares 2027.html" class="module-btn btn-primary">
+            <span>Abrir Presentación &rarr;</span>
+          </a>
+        </article>
+
+        <!-- MÓDULO 2 -->
+        <article class="module-item">
+          <div>
+            <span class="module-badge-top badge-mod2">Módulo 2 · Presentación</span>
+            <h3>PNDU 2024–2033: Lo Esencial para Docentes</h3>
+            <p>
+              Presentación ejecutiva sobre el Plan Nacional de Desarrollo Universitario. Describe cómo se vincula la identidad católica en salida con las funciones sustantivas y las metas directas para el profesorado universitario.
+            </p>
+            <ul class="module-features">
+              <li>10 diapositivas sintetizadas para el profesorado</li>
+              <li>Aprendizajes del PEI 2014–2020 y evaluación Qualitas</li>
+              <li>Metas docentes clave: RI 2.5.3, RI 2.7.1, RI 3.10.1, RI 1.2.1</li>
+              <li>Articulación con el sistema de seguimiento SIPLAN</li>
+            </ul>
+          </div>
+          <a href="02-PNDU 2024–2033 lo esencial para docentes.html" class="module-btn btn-primary">
+            <span>Abrir Presentación &rarr;</span>
+          </a>
+        </article>
+
+        <!-- MÓDULO 3 -->
+        <article class="module-item">
+          <div>
+            <span class="module-badge-top badge-mod3">Módulo 3 · Matriz Interactiva</span>
+            <h3>Indicadores y Tareas PNDU 2027</h3>
+            <p>
+              Plataforma interactiva con la totalidad de los indicadores operativos comprometidos para 2027 en Antropología (27 indicadores) y en Filosofía y Letras (22 indicadores), organizados por áreas sustantivas.
+            </p>
+            <ul class="module-features">
+              <li>Filtros dinámicos por carrera y por área sustantiva</li>
+              <li>Fichas completas con metas, productos y tareas</li>
+              <li>Cronograma de días y evidencias verificables requeridas</li>
+              <li>Etapas: Inicial, Desarrollo y Conclusión</li>
+            </ul>
+          </div>
+          <a href="03-Indicadores PNDU 2027.html" class="module-btn btn-primary">
+            <span>Explorar Indicadores &rarr;</span>
+          </a>
+        </article>
+
+        <!-- MÓDULO 4 -->
+        <article class="module-item">
+          <div>
+            <span class="module-badge-top badge-mod4">Módulo 4 · Instrumento</span>
+            <h3>Evaluación de Gestión 2026</h3>
+            <p>
+              Formulario de valoración cualitativa y cuantitativa de la gestión académica. Permite a los docentes retroalimentar sobre su práctica, el acompañamiento de la dirección, las condiciones de trabajo y necesidades formativas.
+            </p>
+            <ul class="module-features">
+              <li>8 dimensiones de evaluación cuantitativa (Escala 1–4)</li>
+              <li>Secciones cualitativas: sugerencias y formación 2027</li>
+              <li>Pregunta abierta sobre áreas donde se desea aportar</li>
+              <li>Diseño claro con contraste optimizado para lectura</li>
+            </ul>
+          </div>
+          <a href="04-Evaluacion_Gestion_2026_Docentes.html" class="module-btn btn-primary">
+            <span>Abrir Formulario &rarr;</span>
+          </a>
+        </article>
+
+        <!-- MÓDULO 5 -->
+        <article class="module-item" style="grid-column: 1 / -1; background: #FAF9F6; border: 2px dashed #BAC5D1;">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <span class="module-badge-top badge-mod5">Módulo 5 · Dossier Imprimible para Docentes</span>
+            <h3>Cuaderno de Trabajo y Acompañamiento (Formato Impreso A4)</h3>
+            <p>
+              Documento exhaustivo concebido como guía física de acompañamiento para la jornada. Incluye los resúmenes conceptuales lámina por lámina de ambas presentaciones con espacios para apuntes, las matrices resumidas de indicadores 2027, el cuestionario completo de evaluación docente listo para rellenar a mano durante el refrigerio, y la hoja de compromisos para el semestre 1-2027.
+            </p>
+          </div>
+          <div style="margin-top: 16px; display: flex; gap: 14px; flex-wrap: wrap;">
+            <a href="material-imprimible.html" class="module-btn btn-special-print">
+              <span>🖨️ Ver y Mandar a Imprimir el Dossier Completo</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>
+        <strong>Universidad Católica Boliviana “San Pablo” · Sede Cochabamba</strong><br>
+        Departamento de Ciencias Sociales y Humanas · Carreras de Antropología y Filosofía y Letras
+      </p>
+      <p>
+        Campus San Luis · Calle Esperanza esq. Av. Circunvalación · Cochabamba, Bolivia · Gestión 2026
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

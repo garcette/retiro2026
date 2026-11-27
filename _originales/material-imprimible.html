@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuaderno de Trabajo y Acompañamiento Docente · Retiro 2026 | UCB Cochabamba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Public+Sans:wght@300;400;500;600;700&display=swap">
+  <style>
+    :root {
+      --ink: #1C2633;
+      --ink-soft: #4A5568;
+      --ink-faint: #718096;
+      --navy: #0F2438;
+      --fyl: #24527A;
+      --antro: #9E431E;
+      --gold: #A3792C;
+      --line: #CBD5E0;
+      --line-soft: #E2E8F0;
+      --bg-box: #F8FAFC;
+      --bg-accent: #FDF9F3;
+      --serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+      --sans: 'Public Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #E5E9EE;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 10.5pt;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* BARRA SUPERIOR DE ACCIONES (SOLO PANTALLA) */
+    .screen-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0F2438;
+      color: #FFFFFF;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .toolbar-title {
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-tb {
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-tb-home {
+      background: rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+    }
+
+    .btn-tb-home:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-tb-print {
+      background: #C5A059;
+      color: #0F2438;
+      font-weight: 700;
+    }
+
+    .btn-tb-print:hover {
+      background: #D9B36B;
+      transform: translateY(-1px);
+    }
+
+    /* CONTENEDOR DE PÁGINAS A4 */
+    .print-container {
+      max-width: 210mm;
+      margin: 24px auto 48px;
+    }
+
+    .page {
+      background: #FFFFFF;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 18mm 18mm 20mm;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ENCABEZADOS Y PIES DE PÁGINA IMPRESOS */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1.5px solid var(--navy);
+      font-size: 8pt;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .page-header-left {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .page-footer {
+      position: absolute;
+      bottom: 12mm;
+      left: 18mm;
+      right: 18mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 8pt;
+      color: var(--ink-faint);
+    }
+
+    /* TIPOGRAFÍA EDITORIAL */
+    h1.doc-title {
+      font-family: var(--serif);
+      font-size: 26pt;
+      color: var(--navy);
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h2.section-heading {
+      font-family: var(--serif);
+      font-size: 15pt;
+      color: var(--navy);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 4px;
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    h3.block-heading {
+      font-family: var(--serif);
+      font-size: 12pt;
+      color: var(--navy);
+      margin: 12px 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    p {
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-size: 9.8pt;
+      text-align: justify;
+    }
+
+    .lead-text {
+      font-size: 10.5pt;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    /* FICHA DEL DOCENTE EN PORTADA */
+    .doc-form-card {
+      background: var(--bg-box);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 20px 0;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-row label {
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+    }
+
+    .form-field-line {
+      border-bottom: 1.5px dotted var(--line);
+      height: 22px;
+      width: 100%;
+    }
+
+    /* CAJAS DESTACADAS Y TABLAS */
+    .info-callout {
+      background: var(--bg-accent);
+      border-left: 3.5px solid var(--gold);
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 9.5pt;
+    }
+
+    .info-callout-title {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.5pt;
+      margin: 10px 0 16px;
+    }
+
+    table.data-table th, table.data-table td {
+      border: 1px solid var(--line);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.data-table th {
+      background: #EDF2F7;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    table.data-table tr:nth-child(even) td {
+      background: #FAFCFE;
+    }
+
+    /* ÁREA DE APUNTES DEL DOCENTE */
+    .notes-box {
+      border: 1px dashed var(--line);
+      background: #FCFDFD;
+      border-radius: 4px;
+      padding: 10px 12px;
+      margin: 12px 0;
+    }
+
+    .notes-box-header {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .ruled-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 6px;
+      padding-bottom: 4px;
+    }
+
+    .rule-line {
+      border-bottom: 1px solid #E2E8F0;
+      height: 1px;
+    }
+
+    /* CASILLAS DE VERIFICACIÓN / ESCALAS */
+    .rating-cell {
+      text-align: center !important;
+      width: 28px;
+    }
+
+    .cb-box {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border: 1.2px solid #4A5568;
+      border-radius: 2px;
+      vertical-align: middle;
+    }
+
+    .tag-sm {
+      display: inline-block;
+      font-size: 7.5pt;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 3px;
+      text-transform: uppercase;
+    }
+
+    .tag-sm-ant { background: #FDE8E0; color: var(--antro); }
+    .tag-sm-fyl { background: #E1ECF4; color: var(--fyl); }
+
+    /* ESTILOS ESPECÍFICOS DE IMPRESIÓN */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        font-size: 9.5pt;
+      }
+
+      .screen-toolbar {
+        display: none !important;
+      }
+
+      .print-container {
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .page {
+        margin: 0 !important;
+        padding: 12mm 15mm 15mm !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        min-height: auto !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+
+      .page:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+
+      .page-footer {
+        bottom: 8mm !important;
+        left: 15mm !important;
+        right: 15mm !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE ACCIÓN PARA PANTALLA -->
+  <aside class="screen-toolbar">
+    <div class="toolbar-title">
+      <span>Universidad Católica Boliviana “San Pablo” · Retiro Docente 2026</span>
+    </div>
+    <div class="toolbar-actions">
+      <a href="index.html" class="btn-tb btn-tb-home">🏠 Ir al Portal de Inicio</a>
+      <button onclick="window.print()" class="btn-tb btn-tb-print">🖨️ Mandar a Imprimir Cuaderno (A4 / PDF)</button>
+    </div>
+  </aside>
+
+  <div class="print-container">
+
+    <!-- ========================================== -->
+    <!-- PÁGINA 1: PORTADA Y PRESENTACIÓN EDITORIAL -->
+    <!-- ========================================== -->
+    <article class="page">
+      <header class="page-header">
+        <span class="page-header-left">Universidad Católica Boliviana “San Pablo” · Sede Cochabamba</span>
+        <span>Departamento de Ciencias Sociales y Humanas</span>
+      </header>
+
+      <div style="margin-top: 15px; margin-bottom: 20px;">
+        <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+          <span class="tag-sm tag-sm-ant">Carrera de Antropología</span>
+          <span class="tag-sm tag-sm-fyl">Carrera de Filosofía y Letras</span>
+        </div>
+        <h1 class="doc-title">Cuaderno de Trabajo y Acompañamiento Docente</h1>
+        <p style="font-size: 13pt; font-family: var(--serif); color: var(--navy); margin-bottom: 4px;">
+          Retiro Docente: Evaluación de Gestión 2026 y Proyección Académica 2027
+        </p>
+        <p style="font-size: 9.5pt; color: var(--ink-soft);">
+          Viernes 27 de noviembre de 2026 · 13:00 a 17:00 hrs. · Campus San Luis · Sede Cochabamba
+        </p>
+      </div>
+
+      <!-- FICHA DE REGISTRO DEL DOCENTE -->
+      <section class="doc-form-card">
+        <strong style="font-size: 9.5pt; color: var(--navy); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 6px;">
+          Ficha de Registro y Asistencia Docente
+        </strong>
+        <div class="form-row" style="margin-bottom: 8px;">
+          <label>Nombres y Apellidos del Docente:</label>
+          <div class="form-field-line"></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>Carrera(s) donde ejerce docencia:</label>
+            <div style="display: flex; gap: 14px; font-size: 9pt; padding-top: 4px;">
+              <span><span class="cb-box"></span> Antropología</span>
+              <span><span class="cb-box"></span> Filosofía y Letras</span>
+              <span><span class="cb-box"></span> Ambas</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <label>Tipo de Dedicación Docente:</label>
+            <div style="display: flex; gap: 14px; font-size: 9pt; padding-top: 4px;">
+              <span><span class="cb-box"></span> Tiempo Completo (TC)</span>
+              <span><span class="cb-box"></span> Tiempo Horario (TH)</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-row" style="margin-top: 8px;">
+          <label>Asignatura(s) impartida(s) en la gestión 2026:</label>
+          <div class="form-field-line"></div>
+        </div>
+      </section>
+
+      <!-- TEXTO DE APERTURA: SENTIDO Y VALOR DE LA REUNIÓN -->
+      <section style="margin-top: 14px;">
+        <h2 class="section-heading" style="margin-top: 0;">
+          <span>1. El sentido pedagógico de cerrar para proyectar</span>
+        </h2>
+        <p class="lead-text">
+          Las reuniones de conclusión de gestión representan una <strong>pausa reflexiva insustituible</strong> en la vida de nuestra comunidad académica. Más allá de consignar calificaciones y cerrar trámites administrativos, este espacio colegiado nos convoca a mirar de frente los aprendizajes logrados, las dificultades encontradas en el aula y las condiciones reales en las que se desenvuelve el proceso formativo.
+        </p>
+        <p>
+          Encarar el <strong>semestre 1-2027</strong> de la mejor manera requiere anticipación y corresponsabilidad. Nuestras dos carreras —Antropología y Filosofía y Letras— inician una etapa trascendental con la implementación gradual de los nuevos <strong>Rediseños Curriculares 2027</strong> y su articulación con el <strong>Plan Nacional de Desarrollo Universitario (PNDU 2024–2033)</strong>. La innovación pedagógica por competencias y la titulación oportuna no se logran por decreto: toman cuerpo a través del compromiso, la actualización y la creatividad de cada docente en el aula.
+        </p>
+
+        <div class="info-callout">
+          <div class="info-callout-title">Objetivo Central de este Cuaderno:</div>
+          Servir como guía paso a paso para seguir las presentaciones de la jornada, tomar apuntes personales, cotejar los indicadores departamentales y responder de manera reflexiva el Instrumento de Evaluación Docente durante el refrigerio de las 15:30.
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>Cuaderno Docente · Retiro 2026</span>
+        <span>Departamento de Ciencias Sociales y Humanas · UCB Cochabamba</span>
+        <span>Página 1</span>
+      </footer>
+    </article>
+
+    <!-- ========================================== -->
+    <!-- PÁGINA 2: CRONOGRAMA Y GUÍA BLOQUE 1       -->
+    <!-- ========================================== -->
+    <article class="page">
+      <header class="page-header">
+        <span class="page-header-left">Retiro Docente 2026 · Cronograma y Bloque 1</span>
+        <span>Rediseños Curriculares 2027</span>
+      </header>
+
+      <!-- CRONOGRAMA OFICIAL DE LA JORNADA -->
+      <h2 class="section-heading" style="margin-top: 0;">
+        <span>2. Cronograma Oficial de la Jornada</span>
+      </h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 15%;">Horario</th>
+            <th style="width: 25%;">Actividad</th>
+            <th style="width: 45%;">Descripción y Enfoque Metodológico</th>
+            <th style="width: 15%;">Control</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>13:00 – 13:30</strong></td>
+            <td><strong>Registro y Entrega de Material</strong></td>
+            <td>Recepción del cuerpo docente, firma de asistencia y entrega del presente Cuaderno de Trabajo y Acompañamiento impreso.</td>
+            <td style="text-align: center;"><span class="cb-box"></span> Listo</td>
+          </tr>
+          <tr>
+            <td><strong>13:30 – 14:30</strong></td>
+            <td><strong>Bloque 1: Rediseños Curriculares 2027</strong></td>
+            <td>Exposición de la arquitectura curricular de Antropología y Filosofía y Letras (35 min) y diálogo plenario con preguntas docentes (25 min).</td>
+            <td style="text-align: center;"><span class="cb-box"></span> En sala</td>
+          </tr>
+          <tr>
+            <td><strong>14:30 – 15:30</strong></td>
+            <td><strong>Bloque 2: PNDU 2024–2033 e Indicadores</strong></td>
+            <td>Presentación del plan decenal y metas operativas 2027 en formación, investigación y extensión (30 min) y debate colegiado (30 min).</td>
+            <td style="text-align: center;"><span class="cb-box"></span> En sala</td>
+          </tr>
+          <tr style="background: #FFFBF0;">
+            <td><strong>15:30 – 16:15</strong></td>
+            <td><strong>Refrigerio y Evaluación Semestre 2-2026</strong></td>
+            <td>Pausa activa y café de confraternización. Llenado individual y sincero del Instrumento de Evaluación Docente en este cuaderno (Sección 5).</td>
+            <td style="text-align: center;"><span class="cb-box"></span> Llenado</td>
+          </tr>
+          <tr>
+            <td><strong>16:15 – 17:00</strong></td>
+            <td><strong>Plenaria de Síntesis y Acuerdos 1-2027</strong></td>
+            <td>Sistematización de aportes, firma de la hoja de compromisos docentes para el próximo semestre y cierre de gestión.</td>
+            <td style="text-align: center;"><span class="cb-box"></span> Firma</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- BLOQUE 1: REDISEÑOS CURRICULARES 2027 -->
+      <h2 class="section-heading">
+        <span>3. Guía de Acompañamiento — Bloque 1: Rediseños Curriculares 2027</span>
+      </h2>
+      <p>
+        Este bloque aborda la transformación de nuestras carreras hacia planes de estudio actualizados, flexibles y orientados al desarrollo de competencias profesionales integrales.
+      </p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px;">
+        <div style="background: #FAF8F5; border: 1px solid #EAE3D9; padding: 10px; border-radius: 4px;">
+          <strong style="color: var(--antro); font-size: 9pt; display: block; margin-bottom: 4px;">Carrera de Antropología</strong>
+          <ul style="font-size: 8.5pt; padding-left: 14px; color: var(--ink);">
+            <li><strong>Duración:</strong> 9 semestres (43 asignaturas).</li>
+            <li><strong>Salida intermedia:</strong> Técnico Universitario Superior en Gestión Cultural al 6.º semestre (33 asignaturas).</li>
+            <li><strong>Eje de titulación:</strong> Práctica preprofesional en 8.º semestre y Talleres de Grado I y II en 8.º y 9.º semestre.</li>
+            <li><strong>Articulación:</strong> Con la Maestría en Gestión Cultural de la Diversidad y minors aplicados.</li>
+          </ul>
+        </div>
+        <div style="background: #F4F8FA; border: 1px solid #D8E5ED; padding: 10px; border-radius: 4px;">
+          <strong style="color: var(--fyl); font-size: 9pt; display: block; margin-bottom: 4px;">Carrera de Filosofía y Letras</strong>
+          <ul style="font-size: 8.5pt; padding-left: 14px; color: var(--ink);">
+            <li><strong>Duración:</strong> 9 semestres (47 asignaturas).</li>
+            <li><strong>Salida intermedia:</strong> Técnico Universitario Superior al 6.º semestre (36 asignaturas).</li>
+            <li><strong>Eje de titulación:</strong> Prácticas de edición/docencia y Taller de Titulación en ciclo avanzado.</li>
+            <li><strong>Articulación:</strong> Con programas en Humanidades Digitales, ética aplicada y posgrados UCB.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top: 12px;">
+        <h3 class="block-heading">Los Tres Ciclos Formativos Comunes</h3>
+        <p style="font-size: 9pt;">
+          <strong>1. Ciclo Básico (Semestres 1 a 3):</strong> Fundamentos teóricos, bases epistemológicas y materias de Formación Humano Cristiana (FHC).<br>
+          <strong>2. Ciclo Intermedio (Semestres 4 a 6):</strong> Métodos, técnicas de investigación y salida intermedia opcional a Técnico Superior.<br>
+          <strong>3. Ciclo Avanzado (Semestres 7 a 9):</strong> Profundización disciplinar, prácticas preprofesionales, síntesis y culminación de modalidad de grado.
+        </p>
+      </div>
+
+      <!-- NOTAS DEL DOCENTE SOBRE EL REDISEÑO -->
+      <div class="notes-box">
+        <div class="notes-box-header">
+          <span>Apuntes del Docente: Adecuaciones para mi Asignatura en el Rediseño</span>
+          <span style="font-weight: normal; color: var(--ink-faint);">Consigne dudas o comentarios</span>
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Cuaderno Docente · Retiro 2026</span>
+        <span>Departamento de Ciencias Sociales y Humanas · UCB Cochabamba</span>
+        <span>Página 2</span>
+      </footer>
+    </article>
+
+    <!-- ========================================== -->
+    <!-- PÁGINA 3: GUÍA BLOQUE 2 - PNDU 2024-2033   -->
+    <!-- ========================================== -->
+    <article class="page">
+      <header class="page-header">
+        <span class="page-header-left">Retiro Docente 2026 · Guía de Seguimiento</span>
+        <span>Bloque 2: PNDU 2024–2033 e Indicadores</span>
+      </header>
+
+      <h2 class="section-heading" style="margin-top: 0;">
+        <span>4. Guía de Acompañamiento — Bloque 2: PNDU 2024–2033</span>
+      </h2>
+      <p>
+        El <strong>Plan Nacional de Desarrollo Universitario (2024–2033)</strong> es la carta de navegación de la UCB para la próxima década. A diferencia del plan anterior (PEI 2014–2020), que acumuló más de 400 indicadores de difícil cumplimiento burocrático, el PNDU simplifica y enfoca las prioridades en <strong>35 Resultados de Impacto (RI)</strong> centrados en el aula y en la sociedad.
+      </p>
+
+      <div class="info-callout" style="border-left-color: var(--navy); background: #F6F8FA;">
+        <div class="info-callout-title">Visión Orientadora de la UCB:</div>
+        <em>“Ser universidad católica en salida, que desde su identidad investiga éticamente, forma integralmente profesionales de calidad y brinda educación para la vida, interactuando socialmente con responsabilidad socioambiental.”</em>
+      </div>
+
+      <h3 class="block-heading">Los Resultados de Impacto que Involucran Directamente al Docente</h3>
+      
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 14%;">Código</th>
+            <th style="width: 38%;">Resultado de Impacto (PNDU)</th>
+            <th style="width: 48%;">¿Qué implica en la práctica para nosotros?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>RI 2.5.3</strong></td>
+            <td>Innovación curricular flexible y salidas intermedias.</td>
+            <td>Implementar los programas de asignaturas por competencias y evaluar resultados de aprendizaje reales en el aula.</td>
+          </tr>
+          <tr>
+            <td><strong>RI 2.7.1</strong></td>
+            <td>Horas de actualización docente continua.</td>
+            <td>Acreditar anualmente capacitaciones en docencia universitaria, actualización disciplinar, formación humanista y herramientas digitales.</td>
+          </tr>
+          <tr>
+            <td><strong>RI 3.10.1</strong></td>
+            <td>Semilleros de investigación y sociedades científicas.</td>
+            <td>Motivar e incorporar a estudiantes de grado en proyectos de investigación formativa y publicación de artículos/ensayos.</td>
+          </tr>
+          <tr>
+            <td><strong>RI 1.2.1</strong></td>
+            <td>Proyectos socioambientales e interacción con la Iglesia.</td>
+            <td>Articular contenidos de las materias con salidas de campo, diagnósticos comunitarios, obras pastorales o fundaciones aliadas.</td>
+          </tr>
+          <tr>
+            <td><strong>RI 3.9.4</strong></td>
+            <td>Producción científica y cuadernos de investigación.</td>
+            <td>Generar artículos, ponencias, policy briefs y revistas estudiantiles catalogadas en el repositorio institucional DSpace.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- MATRIZ RESUMIDA DE METAS 2027 PARA NUESTRAS CARRERAS -->
+      <h3 class="block-heading">Metas e Indicadores Prioritarios para la Gestión 2027</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 25%;">Área Sustantiva</th>
+            <th style="width: 37%;">Antropología (27 Indicadores)</th>
+            <th style="width: 38%;">Filosofía y Letras (22 Indicadores)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Interacción Social y Extensión (ISEU)</strong></td>
+            <td>1 feria laboral de Antropología aplicada; 1 proyecto de campo comunitario/ambiental; 1 convenio activo ejecutado; 5 alumni en red.</td>
+            <td>1 proyecto de extensión cultural/ética; 1 foro sobre crisis contemporáneas; 1 convenio activo con institución aliada; 5 alumni en red.</td>
+          </tr>
+          <tr>
+            <td><strong>Formación y Docencia (FD)</strong></td>
+            <td>35% docentes en pedagogía; 35% en disciplinar; 25% en humanismo; 1 materia con metodología COIL; deserción menor al 8%.</td>
+            <td>35% docentes en pedagogía; 35% en disciplinar; 25% en humanismo; 1 materia con metodología COIL; deserción menor al 7%.</td>
+          </tr>
+          <tr>
+            <td><strong>Investigación (I+D+i)</strong></td>
+            <td>1 semillero de investigación activo; 1 proyecto concursable formulado; 2 publicaciones científicas o boletines etnográficos.</td>
+            <td>1 sociedad científica estudiantil (SOF) activa; 1 proyecto concursable; 2 números de revista literaria/filosófica en DSpace.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- NOTAS DEL DOCENTE SOBRE EL PNDU -->
+      <div class="notes-box">
+        <div class="notes-box-header">
+          <span>Apuntes del Docente: Mis iniciativas e intereses de aporte para 2027</span>
+          <span style="font-weight: normal; color: var(--ink-faint);">Investigación, docencia o proyectos comunitarios</span>
+        </div>
+        <div class="ruled-lines">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Cuaderno Docente · Retiro 2026</span>
+        <span>Departamento de Ciencias Sociales y Humanas · UCB Cochabamba</span>
+        <span>Página 3</span>
+      </footer>
+    </article>
+
+    <!-- ========================================== -->
+    <!-- PÁGINA 4: INSTRUMENTO DE EVALUACIÓN (PARTE 1) -->
+    <!-- ========================================== -->
+    <article class="page">
+      <header class="page-header">
+        <span class="page-header-left">Retiro Docente 2026 · Evaluación Semestre 2-2026</span>
+        <span>Instrumento Docente (15:30 hrs.)</span>
+      </header>
+
+      <h2 class="section-heading" style="margin-top: 0;">
+        <span>5. Instrumento de Evaluación de la Gestión 2026 desde la Mirada Docente</span>
+      </h2>
+      <p style="font-size: 9pt; margin-bottom: 6px;">
+        <strong>Momento de aplicación:</strong> 15:30 hrs. (durante el refrigerio). Marque con una <strong>X</strong> en la casilla correspondiente según la siguiente escala:
+        <span style="display: block; margin-top: 2px; font-weight: 600; color: var(--navy);">
+          1 = Totalmente en desacuerdo &nbsp;|&nbsp; 2 = En desacuerdo &nbsp;|&nbsp; 3 = De acuerdo &nbsp;|&nbsp; 4 = Totalmente de acuerdo
+        </span>
+      </p>
+
+      <!-- BLOQUE A: MI DESEMPEÑO DOCENTE -->
+      <h3 class="block-heading" style="font-size: 10.5pt; color: var(--antro); border-bottom: 1px solid var(--line-soft); padding-bottom: 2px;">
+        Bloque A: Mi desempeño docente en 2026
+      </h3>
+      <table class="data-table" style="font-size: 8pt; margin-bottom: 10px;">
+        <thead>
+          <tr>
+            <th style="width: 76%;">Aspecto evaluado</th>
+            <th class="rating-cell">1</th>
+            <th class="rating-cell">2</th>
+            <th class="rating-cell">3</th>
+            <th class="rating-cell">4</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Cumplí puntualmente con el calendario y los horarios de clase previstos.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>2. Desarrollé el programa de la materia conforme a lo planificado y aprobado.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>3. Utilicé metodologías participativas y acordes al modelo por competencias.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>4. Apliqué criterios de evaluación claros, conocidos previamente por los estudiantes.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>5. Entregué retroalimentación cualitativa y oportuna sobre las tareas y exámenes.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>6. Utilicé la plataforma virtual (NEO/Classroom) como apoyo pedagógico continuo.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>7. Atendí consultas y brindé orientación a estudiantes fuera del horario de clase.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>8. Promoví el pensamiento crítico, la ética profesional y el diálogo respetuoso.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>9. Fomenté la lectura crítica y la consulta de bibliografía académica actualizada.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>10. Consigné las calificaciones parciales y finales en el sistema en los plazos fijados.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>11. Participé en reuniones de carrera y actividades convocadas por la Dirección.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>12. Mi balance personal sobre el desempeño de mi docencia este año es plenamente satisfactorio.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+        </tbody>
+      </table>
+
+      <!-- BLOQUE B: DIRECCIÓN Y GESTIÓN DE LA CARRERA -->
+      <h3 class="block-heading" style="font-size: 10.5pt; color: var(--fyl); border-bottom: 1px solid var(--line-soft); padding-bottom: 2px;">
+        Bloque B: Dirección y gestión de la carrera
+      </h3>
+      <table class="data-table" style="font-size: 8pt; margin-bottom: 10px;">
+        <thead>
+          <tr>
+            <th style="width: 76%;">Aspecto evaluado</th>
+            <th class="rating-cell">1</th>
+            <th class="rating-cell">2</th>
+            <th class="rating-cell">3</th>
+            <th class="rating-cell">4</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1. La Dirección comunicó oportunamente información académica y administrativa relevante.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>2. Sentí apertura, receptividad y escucha ante mis consultas, dudas o propuestas.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>3. La programación horaria y asignación de materias se realizó de manera coordinada.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>4. Los procesos administrativos (contratos, pagos, acreditaciones) fueron oportunos.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>5. Existió un acompañamiento pedagógico adecuado desde la Dirección de Carrera.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>6. Se promovió el trabajo en equipo y la articulación entre docentes del plantel.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>7. La gestión de trámites y solicitudes docentes fue ágil y transparente.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>8. Hubo respaldo ante incidentes o dificultades suscitadas con estudiantes en el aula.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>9. Mi valoración general sobre el liderazgo y conducción de la Dirección es positiva.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+        </tbody>
+      </table>
+
+      <!-- BLOQUE C: CURRÍCULO, REDISEÑO Y CALIDAD -->
+      <h3 class="block-heading" style="font-size: 10.5pt; color: var(--navy); border-bottom: 1px solid var(--line-soft); padding-bottom: 2px;">
+        Bloque C: Currículo, rediseño y calidad académica
+      </h3>
+      <table class="data-table" style="font-size: 8pt; margin-bottom: 0;">
+        <thead>
+          <tr>
+            <th style="width: 76%;">Aspecto evaluado</th>
+            <th class="rating-cell">1</th>
+            <th class="rating-cell">2</th>
+            <th class="rating-cell">3</th>
+            <th class="rating-cell">4</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1. El plan de estudios actual responde razonablemente a las demandas contemporáneas.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>2. Conozco los objetivos, perfil y avance del proceso de rediseño curricular de mi carrera.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>3. Tuve oportunidad de emitir aportes u opiniones técnicas sobre el nuevo rediseño.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>4. La propuesta de rediseño representa una mejora sustantiva respecto al plan vigente.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>5. Cuento con las herramientas y directrices claras para formular mi programa por competencias.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>6. Considero que las modalidades de graduación están funcionando adecuadamente.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+        </tbody>
+      </table>
+
+      <footer class="page-footer">
+        <span>Cuaderno Docente · Retiro 2026</span>
+        <span>Departamento de Ciencias Sociales y Humanas · UCB Cochabamba</span>
+        <span>Página 4</span>
+      </footer>
+    </article>
+
+    <!-- ========================================== -->
+    <!-- PÁGINA 5: INSTRUMENTO DE EVALUACIÓN (PARTE 2) -->
+    <!-- ========================================== -->
+    <article class="page">
+      <header class="page-header">
+        <span class="page-header-left">Retiro Docente 2026 · Evaluación Semestre 2-2026</span>
+        <span>Instrumento Docente (Continuación)</span>
+      </header>
+
+      <!-- BLOQUE D: ESTUDIANTES Y PROCESO FORMATIVO -->
+      <h3 class="block-heading" style="font-size: 10.5pt; color: var(--navy); border-bottom: 1px solid var(--line-soft); padding-bottom: 2px; margin-top: 0;">
+        Bloque D: Estudiantes y proceso formativo
+      </h3>
+      <table class="data-table" style="font-size: 8pt; margin-bottom: 8px;">
+        <thead>
+          <tr>
+            <th style="width: 76%;">Aspecto evaluado</th>
+            <th class="rating-cell">1</th>
+            <th class="rating-cell">2</th>
+            <th class="rating-cell">3</th>
+            <th class="rating-cell">4</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1. El nivel de compromiso, asistencia y puntualidad de los estudiantes fue aceptable.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>2. Los estudiantes demuestran hábitos de lectura comprensiva y rigurosa.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>3. La expresión escrita y capacidad de redacción académica de los estudiantes es adecuada.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>4. El clima general de convivencia, respeto y diálogo en las aulas fue óptimo.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>5. Se identificaron oportunamente casos de estudiantes en riesgo de deserción o rezago.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>6. Percibo motivación vocacional e identidad profesional en el cuerpo estudiantil.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+        </tbody>
+      </table>
+
+      <!-- BLOQUE E: INVESTIGACIÓN, INTERACCIÓN E INTERNACIONALIZACIÓN -->
+      <h3 class="block-heading" style="font-size: 10.5pt; color: var(--navy); border-bottom: 1px solid var(--line-soft); padding-bottom: 2px;">
+        Bloque E: Investigación, interacción social e internacionalización
+      </h3>
+      <table class="data-table" style="font-size: 8pt; margin-bottom: 8px;">
+        <thead>
+          <tr>
+            <th style="width: 76%;">Aspecto evaluado</th>
+            <th class="rating-cell">1</th>
+            <th class="rating-cell">2</th>
+            <th class="rating-cell">3</th>
+            <th class="rating-cell">4</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Se fomenta la investigación formativa vinculada a los contenidos de aula.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>2. Conozco las convocatorias institucionales a fondos concursables para proyectos de investigación.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>3. La carrera promueve actividades efectivas de interacción social y servicio comunitario.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>4. Existen oportunidades reales de internacionalización (COIL, movilidad, profesores visitantes).</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>5. Se incentiva la publicación académica y producción científica en el cuerpo docente.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>6. La carrera tiene visibilidad pública y presencia en debates culturales/sociales de Cochabamba.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+        </tbody>
+      </table>
+
+      <!-- BLOQUE F: CONDICIONES DE TRABAJO Y RECURSOS -->
+      <h3 class="block-heading" style="font-size: 10.5pt; color: var(--navy); border-bottom: 1px solid var(--line-soft); padding-bottom: 2px;">
+        Bloque F: Condiciones de trabajo y recursos didácticos
+      </h3>
+      <table class="data-table" style="font-size: 8pt; margin-bottom: 8px;">
+        <thead>
+          <tr>
+            <th style="width: 76%;">Aspecto evaluado</th>
+            <th class="rating-cell">1</th>
+            <th class="rating-cell">2</th>
+            <th class="rating-cell">3</th>
+            <th class="rating-cell">4</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Las aulas e infraestructura física del campus fueron confortables y apropiadas.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>2. El equipamiento multimedia (proyector, audio, conectividad Wi-Fi) funcionó de forma estable.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>3. El acervo bibliográfico físico y las bases de datos digitales de biblioteca fueron suficientes.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>4. El soporte técnico del personal de sistemas y audiovisuales fue oportuno.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>5. Cuento con condiciones laborales e incentivos razonables para desempeñar mi labor docente.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>6. Se ofrecieron cursos y talleres pertinentes para mi formación docente continua este año.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+        </tbody>
+      </table>
+
+      <!-- BLOQUE G: COMUNIDAD E IDENTIDAD -->
+      <h3 class="block-heading" style="font-size: 10.5pt; color: var(--navy); border-bottom: 1px solid var(--line-soft); padding-bottom: 2px;">
+        Bloque G: Comunidad e identidad institucional
+      </h3>
+      <table class="data-table" style="font-size: 8pt; margin-bottom: 0;">
+        <thead>
+          <tr>
+            <th style="width: 76%;">Aspecto evaluado</th>
+            <th class="rating-cell">1</th>
+            <th class="rating-cell">2</th>
+            <th class="rating-cell">3</th>
+            <th class="rating-cell">4</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Me siento plenamente integrado y parte activa de la comunidad docente de la carrera.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>2. Los valores de la identidad católica y el humanismo cristiano se reflejan en el trato cotidiano.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>3. Existe un ambiente de colegialidad, confianza y respeto entre los profesores.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>4. Considero constructivas las reuniones y actividades colectivas del departamento.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+          <tr><td>5. Me siento orgulloso de pertenecer al cuerpo docente de la Universidad Católica Boliviana.</td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td><td class="rating-cell"><span class="cb-box"></span></td></tr>
+        </tbody>
+      </table>
+
+      <footer class="page-footer">
+        <span>Cuaderno Docente · Retiro 2026</span>
+        <span>Departamento de Ciencias Sociales y Humanas · UCB Cochabamba</span>
+        <span>Página 5</span>
+      </footer>
+    </article>
+
+    <!-- ========================================== -->
+    <!-- PÁGINA 6: EVALUACIÓN CUALITATIVA Y ACUERDOS -->
+    <!-- ========================================== -->
+    <article class="page">
+      <header class="page-header">
+        <span class="page-header-left">Retiro Docente 2026 · Evaluación Semestre 2-2026</span>
+        <span>Sugerencias y Compromisos 1-2027</span>
+      </header>
+
+      <!-- PREGUNTAS ABIERTAS DE RETROALIMENTACIÓN -->
+      <h2 class="section-heading" style="margin-top: 0;">
+        <span>Retroalimentación Cualitativa para la Dirección de Carrera</span>
+      </h2>
+
+      <div class="form-row" style="margin-bottom: 12px;">
+        <label style="color: var(--navy); font-size: 8.5pt;"><strong>Bloque J · Lo que sugiero para la carrera en 2027:</strong> (Aspectos prioritarios a corregir, mantener o fortalecer)</label>
+        <div class="ruled-lines" style="gap: 14px; margin-top: 4px;">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </div>
+
+      <div class="form-row" style="margin-bottom: 12px;">
+        <label style="color: var(--navy); font-size: 8.5pt;"><strong>Bloque K · Formación docente que necesito en 2027:</strong> (Talleres didácticos, metodológicos, herramientas digitales o disciplinares)</label>
+        <div class="ruled-lines" style="gap: 14px; margin-top: 4px;">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </div>
+
+      <div class="form-row" style="margin-bottom: 16px;">
+        <label style="color: var(--navy); font-size: 8.5pt;"><strong>Bloque L · Dónde quiero aportar en 2027:</strong> (Semilleros, comisiones de carrera, proyectos de extensión o publicaciones)</label>
+        <div class="ruled-lines" style="gap: 14px; margin-top: 4px;">
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+          <div class="rule-line"></div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN FINAL DE COMPROMISOS (HOJA DE CIERRE DE LA JORNADA) -->
+      <div style="border-top: 2px dashed var(--line); padding-top: 14px; margin-top: 14px;">
+        <h2 class="section-heading" style="margin-top: 0; font-size: 13pt;">
+          <span>6. Acta de Acuerdos y Compromisos Docentes para el Semestre 1-2027</span>
+        </h2>
+        <p style="font-size: 8.5pt; margin-bottom: 8px;">
+          Al concluir el Retiro Docente de fin de gestión 2026, el docente que suscribe asume colegiadamente los siguientes compromisos académicos con la Dirección de Carrera para encarar el semestre 1-2027:
+        </p>
+
+        <div style="background: var(--bg-box); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; font-size: 8.5pt; margin-bottom: 14px;">
+          <div style="display: flex; gap: 8px; margin-bottom: 6px;">
+            <span class="cb-box" style="margin-top: 2px;"></span>
+            <span><strong>Actualización del Programa de Asignatura:</strong> Entregar antes del inicio de clases el programa analítico reformulado bajo el enfoque por competencias del nuevo Rediseño Curricular 2027.</span>
+          </div>
+          <div style="display: flex; gap: 8px; margin-bottom: 6px;">
+            <span class="cb-box" style="margin-top: 2px;"></span>
+            <span><strong>Capacitación Docente Continua (RI 2.7.1):</strong> Acreditar en la gestión al menos una capacitación institucional en didáctica universitaria, humanismo cristiano o actualización disciplinar.</span>
+          </div>
+          <div style="display: flex; gap: 8px; margin-bottom: 6px;">
+            <span class="cb-box" style="margin-top: 2px;"></span>
+            <span><strong>Evaluación Formativa y Acompañamiento:</strong> Implementar rúbricas de evaluación explícitas, retroalimentar oportunamente a los estudiantes y registrar notas en el sistema dentro del calendario.</span>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <span class="cb-box" style="margin-top: 2px;"></span>
+            <span><strong>Investigación o Vinculación (RI 3.10.1 / RI 1.2.1):</strong> Promover en la materia al menos una actividad formativa de investigación, vinculación comunitaria o publicación académica.</span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 24px; padding-top: 10px;">
+          <div style="text-align: center;">
+            <div style="border-bottom: 1.5px solid var(--ink); width: 85%; margin: 0 auto 6px;"></div>
+            <span style="font-size: 8pt; font-weight: 700; text-transform: uppercase; color: var(--navy);">Firma del Docente</span>
+          </div>
+          <div style="text-align: center;">
+            <div style="border-bottom: 1.5px solid var(--ink); width: 85%; margin: 0 auto 6px;"></div>
+            <span style="font-size: 8pt; font-weight: 700; text-transform: uppercase; color: var(--navy);">Firma y Sello · Dirección de Carrera</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Cuaderno Docente · Retiro 2026</span>
+        <span>Departamento de Ciencias Sociales y Humanas · UCB Cochabamba</span>
+        <span>Página 6 (Final)</span>
+      </footer>
+    </article>
+
+  </div>
+
+</body>
+</html>
